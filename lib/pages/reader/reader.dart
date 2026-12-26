@@ -953,7 +953,7 @@ class _ReaderState extends State<Reader>
         return null;
       }
       final chapters = local.chapters;
-      if (chapters == null || chapters.ids.isEmpty) {
+      if (chapters != null && chapters.ids.isEmpty) {
         _showReaderMessage('No chapters available'.tl);
         return null;
       }
@@ -1020,7 +1020,7 @@ class _ReaderState extends State<Reader>
     required ComicType type,
     required String cid,
     required String name,
-    required ComicChapters chapters,
+    required ComicChapters? chapters,
     required History history,
     required String author,
     required List<String> tags,
@@ -2122,7 +2122,7 @@ class _AdjacentComicData {
   final ComicType type;
   final String cid;
   final String name;
-  final ComicChapters chapters;
+  final ComicChapters? chapters;
   final History history;
   final int initialChapter;
   final int initialPage;
