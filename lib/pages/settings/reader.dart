@@ -803,21 +803,50 @@ class _ReaderSettingsState extends State<ReaderSettings> {
                 (_effectiveSetting('readerMode') as String?) ?? '',
                 _effectiveSetting('autoPageTurningMode'),
               ))
-                _SliderSetting(
-                  title: "Auto scroll speed".tl,
-                  settingsIndex: "autoScrollSpeed",
-                  interval: 1,
-                  min: autoScrollSpeedMin.toDouble(),
-                  max: autoScrollSpeedMax.toDouble(),
-                  onChanged: () {
-                    widget.onChanged?.call("autoScrollSpeed");
-                  },
-                  comicId: isEnabledSpecificSettings ? widget.comicId : null,
-                  comicSource: isEnabledSpecificSettings
-                      ? widget.comicSource
-                      : null,
-                  useDeviceSettings: useDeviceSpecificSettings,
-                )
+                ...[
+                  ForkAutoScrollMsSetting(
+                    title: "Auto scroll speed".tl,
+                    comicId: isEnabledSpecificSettings ? widget.comicId : null,
+                    comicSource: isEnabledSpecificSettings
+                        ? widget.comicSource
+                        : null,
+                    useDeviceSettings: useDeviceSpecificSettings,
+                    onChanged: () {
+                      widget.onChanged?.call(autoScrollMsPerScreenSetting);
+                    },
+                  ),
+                  SelectSetting(
+                    title: "Auto scroll at chapter end".tl,
+                    settingKey: autoScrollOnChapterEndSetting,
+                    optionTranslation: {
+                      autoScrollOnChapterEndStop: "Stop".tl,
+                      autoScrollOnChapterEndNextChapter:
+                          "Continue to next chapter".tl,
+                    },
+                    onChanged: () {
+                      widget.onChanged?.call(autoScrollOnChapterEndSetting);
+                    },
+                    comicId: isEnabledSpecificSettings ? widget.comicId : null,
+                    comicSource: isEnabledSpecificSettings
+                        ? widget.comicSource
+                        : null,
+                    useDeviceSettings: useDeviceSpecificSettings,
+                  ),
+                  _SwitchSetting(
+                    title: "Resume auto scroll after touch".tl,
+                    settingKey: autoScrollResumeAfterTouchSetting,
+                    onChanged: () {
+                      widget.onChanged?.call(
+                        autoScrollResumeAfterTouchSetting,
+                      );
+                    },
+                    comicId: isEnabledSpecificSettings ? widget.comicId : null,
+                    comicSource: isEnabledSpecificSettings
+                        ? widget.comicSource
+                        : null,
+                    useDeviceSettings: useDeviceSpecificSettings,
+                  ),
+                ]
               else
                 _SliderSetting(
                   title: "Auto page turning interval".tl,

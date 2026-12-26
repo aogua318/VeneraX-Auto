@@ -430,6 +430,10 @@ class Settings with ChangeNotifier {
     // scrolling at autoScrollSpeed. See foundation/auto_page_turning.dart.
     'autoPageTurningMode': 'page', // page, scroll
     'autoScrollSpeed': 15, // 1 - 30, higher is faster
+    // FORK-HOOK: H-APP-SETTINGS — VeneraX Auto reader settings defaults.
+    'autoScrollMsPerScreen': 5000, // 100 - 600000 ms per screen
+    'autoScrollOnChapterEnd': 'stop', // stop, nextChapter
+    'autoScrollResumeAfterTouch': false,
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
     'adaptiveReading': false,
     'adaptivePagedMode': 'galleryLeftToRight',

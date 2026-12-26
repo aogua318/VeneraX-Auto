@@ -19,6 +19,9 @@ import 'package:venera/foundation/update_delta.dart';
 import 'package:venera/foundation/update_manifest.dart';
 import 'package:venera/foundation/guide_document.dart';
 import 'package:venera/foundation/auto_page_turning.dart';
+// FORK-HOOK: H-SETTINGS-READER — fork reader settings helpers and controls.
+import 'package:venera/fork/auto_scroll.dart';
+import 'package:venera/fork/fork_reader_settings_widgets.dart';
 import 'package:venera/foundation/battery_optimization.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/comic_source/comic_source.dart';

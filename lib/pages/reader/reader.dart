@@ -22,6 +22,8 @@ import 'package:venera/foundation/app_page_route.dart';
 import 'package:venera/foundation/appdata.dart';
 import 'package:venera/foundation/adaptive_reading.dart';
 import 'package:venera/foundation/auto_page_turning.dart';
+// FORK-HOOK: H-CONT-AUTOSCROLL — fork auto-scroll helpers.
+import 'package:venera/fork/auto_scroll.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/chapter_duplicates.dart';
 import 'package:venera/foundation/comic_cover_store.dart';

@@ -770,8 +770,9 @@ class _ContinuousModeState extends State<_ContinuousMode>
   /// Sub-pixel distance owed from earlier frames.
   double _autoScrollCarry = 0;
 
-  /// Image extent across the scroll axis; the speed is relative to it.
-  double _crossExtent = 0;
+  /// Set when a touch paused auto scrolling, to decide on release whether to
+  /// resume or stop it.
+  bool _autoScrollPausedByTouch = false;
 
   double _devicePixelRatio = 1;
 
@@ -794,6 +795,68 @@ class _ContinuousModeState extends State<_ContinuousMode>
     _autoScrollEndTimer?.cancel();
     _autoScrollEndTimer = null;
     _autoScrollActivity?.delegate.goBallistic(0.0);
+  }
+
+  // FORK-HOOK: H-CONT-AUTOSCROLL — touch pauses at once; release resumes only
+  // when the user asked for it, otherwise auto scrolling switches off.
+  void _pauseAutoScrollForTouch() {
+    if (!reader.autoScrollRunning) return;
+    _autoScrollPausedByTouch = true;
+    _autoScrollEndTimer?.cancel();
+    _autoScrollEndTimer = null;
+    _autoScrollResumeTimer?.cancel();
+    _autoScrollResumeTimer = null;
+    _autoScrollActivity?.delegate.goBallistic(0.0);
+  }
+
+  void _finishTouchAutoScroll() {
+    final paused = _autoScrollPausedByTouch;
+    _autoScrollPausedByTouch = false;
+    if (!reader.autoScrollRunning) return;
+    if (paused &&
+        reader.effectiveSetting(autoScrollResumeAfterTouchSetting) != true) {
+      reader.stopAutoPageTurning();
+      return;
+    }
+    _scheduleAutoScrollResume();
+  }
+
+  bool get _stopAutoScrollAtChapterEnd =>
+      autoScrollOnChapterEndOf(
+        reader.effectiveSetting(autoScrollOnChapterEndSetting),
+      ) ==
+      autoScrollOnChapterEndStop;
+
+  /// Scroll pixels where the current chapter's last page trailing edge meets
+  /// the viewport trailing edge, or null while that page isn't laid out.
+  double? _autoScrollChapterEndPixels(ScrollPosition position) {
+    final images = _continuousChapterImages[reader.chapter] ?? reader.images;
+    if (images == null || images.isEmpty) return null;
+    final lastPage = images.length;
+    final leadingDelta = _offsetDeltaToEntry(reader.chapter, lastPage);
+    if (leadingDelta == null) return null;
+    final extent = _entryExtent(
+      _ContinuousReaderEntry.image(
+        chapter: reader.chapter,
+        page: lastPage,
+        imageKey: images[lastPage - 1],
+      ),
+    );
+    if (extent == null) return null;
+    return (position.pixels +
+            leadingDelta +
+            extent -
+            position.viewportDimension)
+        .clamp(position.minScrollExtent, position.maxScrollExtent)
+        .toDouble();
+  }
+
+  double _autoScrollLimit(ScrollPosition position) {
+    if (_stopAutoScrollAtChapterEnd) {
+      final chapterEnd = _autoScrollChapterEndPixels(position);
+      if (chapterEnd != null) return chapterEnd;
+    }
+    return position.maxScrollExtent;
   }
 
   void _scheduleAutoScrollResume([Duration delay = _autoScrollResumeDelay]) {
@@ -828,7 +891,7 @@ class _ContinuousModeState extends State<_ContinuousMode>
       _scheduleAutoScrollResume(const Duration(milliseconds: 300));
       return;
     }
-    if (position.pixels >= position.maxScrollExtent - 0.5) {
+    if (position.pixels >= _autoScrollLimit(position) - 0.5) {
       _onAutoScrollReachedEnd();
       return;
     }
@@ -847,7 +910,22 @@ class _ContinuousModeState extends State<_ContinuousMode>
 
   void _onAutoScrollActivityEnded() {
     _autoScrollActivity = null;
-    if (mounted && reader.autoScrollRunning) _scheduleAutoScrollResume();
+    if (!mounted || !reader.autoScrollRunning) return;
+    // Reaching the end of the scrollable range ends the run right away, unless
+    // a touch owns the list or the page is still waiting for its image.
+    if (fingers == 0 &&
+        !reader._autoTurnInterrupted &&
+        _scrollController.hasClients) {
+      final position = _scrollController.position;
+      if (position.hasContentDimensions &&
+          !position.isScrollingNotifier.value &&
+          !_isVisibleImageLoading() &&
+          position.pixels >= _autoScrollLimit(position) - 0.5) {
+        _onAutoScrollReachedEnd();
+        return;
+      }
+    }
+    _scheduleAutoScrollResume();
   }
 
   double? _nextAutoScrollPixels(double seconds) {
@@ -858,27 +936,41 @@ class _ContinuousModeState extends State<_ContinuousMode>
       return null;
     }
     final position = _scrollController.position;
+    final limit = _autoScrollLimit(position);
     if (!position.hasContentDimensions ||
-        position.pixels >= position.maxScrollExtent - 0.5 ||
+        position.pixels >= limit - 0.5 ||
         _isVisibleImageLoading()) {
       return null;
     }
     final (step, carry) = autoScrollStep(
-      _autoScrollSpeed() * seconds,
+      _autoScrollSpeed(position) * seconds,
       _autoScrollCarry,
       _devicePixelRatio,
     );
     _autoScrollCarry = carry;
-    return math.min(position.pixels + step, position.maxScrollExtent);
+    return math.min(position.pixels + step, limit);
   }
 
-  /// Logical pixels per second.
-  double _autoScrollSpeed() {
-    final level = autoScrollSpeedOf(reader.effectiveSetting('autoScrollSpeed'));
-    return autoScrollWidthsPerSecond(level) * _crossExtent;
+  /// Logical pixels per second: one viewport length per configured screen time.
+  double _autoScrollSpeed([ScrollPosition? position]) {
+    final extent = position != null
+        ? position.viewportDimension
+        : _scrollController.hasClients
+        ? _scrollController.position.viewportDimension
+        : (_axis == Axis.vertical ? reader.size.height : reader.size.width);
+    final msPerScreen = autoScrollMsPerScreenOf(
+      reader.effectiveSetting(autoScrollMsPerScreenSetting),
+    );
+    return autoScrollPixelsPerSecond(extent, msPerScreen);
   }
 
   void _onAutoScrollReachedEnd() {
+    if (_stopAutoScrollAtChapterEnd) {
+      reader.stopAutoPageTurning(
+        message: "Reached the end. Auto page turning stopped".tl,
+      );
+      return;
+    }
     if (seamlessChapterReading) {
       final last = _entries.lastOrNull;
       if (last == null || !last.hasNext) {
@@ -894,8 +986,9 @@ class _ContinuousModeState extends State<_ContinuousMode>
       return;
     }
     // About as long as the last lines had while scrolling into view.
-    final viewExtent = _scrollController.position.viewportDimension;
-    final speed = _autoScrollSpeed();
+    final position = _scrollController.position;
+    final viewExtent = position.viewportDimension;
+    final speed = _autoScrollSpeed(position);
     final seconds = speed > 0 ? (viewExtent / speed / 2).clamp(1.5, 6.0) : 3.0;
     _autoScrollEndTimer = Timer(
       Duration(milliseconds: (seconds * 1000).round()),
@@ -1383,9 +1476,9 @@ class _ContinuousModeState extends State<_ContinuousMode>
             disableScroll = true;
           });
         }
-        // Don't leave the chapter from under a finger; releasing re-decides.
-        _autoScrollEndTimer?.cancel();
-        _autoScrollEndTimer = null;
+        // FORK-HOOK: H-CONT-AUTOSCROLL — pause at once and keep the chapter
+        // from turning under the finger.
+        _pauseAutoScrollForTouch();
         _futurePosition = null;
         if (_isMouseScrolling) {
           setState(() {
@@ -1400,8 +1493,8 @@ class _ContinuousModeState extends State<_ContinuousMode>
             disableScroll = false;
           });
         }
-        if (fingers == 0 && reader.autoScrollRunning) {
-          _scheduleAutoScrollResume();
+        if (fingers == 0) {
+          _finishTouchAutoScroll();
         }
         if (!seamlessChapterReading && fingers == 0) {
           if (jumpToPrevChapter) {
@@ -1420,8 +1513,8 @@ class _ContinuousModeState extends State<_ContinuousMode>
             disableScroll = false;
           });
         }
-        if (fingers == 0 && reader.autoScrollRunning) {
-          _scheduleAutoScrollResume();
+        if (fingers == 0) {
+          _finishTouchAutoScroll();
         }
       },
       onPointerPanZoomUpdate: (event) {
@@ -1544,7 +1637,6 @@ class _ContinuousModeState extends State<_ContinuousMode>
         reader.mode == ReaderMode.continuousTopToBottom) {
       width = height * widthRatio;
     }
-    _crossExtent = _axis == Axis.vertical ? width : height;
     _devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
 
     return buildPointerLayer(

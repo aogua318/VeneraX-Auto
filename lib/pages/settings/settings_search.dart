@@ -64,6 +64,8 @@ class _SettingsSearchEntry {
     // Only one of the two shows at a time, by auto turning mode.
     'Auto scroll speed' => 'Auto page turning interval',
     'Auto page turning interval' => 'Auto scroll speed',
+    'Auto scroll at chapter end' ||
+    'Resume auto scroll after touch' => 'Auto page turning mode',
     'Refresh color' ||
     'Refresh every N pages' ||
     'Refresh duration (ms)' => 'Full refresh on page turn',
@@ -98,6 +100,8 @@ class _SettingsSearchEntry {
         'Auto page turning mode',
         'Auto page turning interval',
         'Auto scroll speed',
+        'Auto scroll at chapter end',
+        'Resume auto scroll after touch',
         'Mouse scroll speed',
         'Number of images preloaded',
       ].contains(title)) {
@@ -389,7 +393,21 @@ final _settingsSearchIndex = <_SettingsSearchEntry>[
     keywords: ["auto", "scroll"],
   ),
   _SettingsSearchEntry("Auto page turning interval", 1, keywords: ["auto"]),
-  _SettingsSearchEntry("Auto scroll speed", 1, keywords: ["auto", "scroll"]),
+  _SettingsSearchEntry(
+    "Auto scroll speed",
+    1,
+    keywords: ["auto", "scroll", "ms", "screen"],
+  ),
+  _SettingsSearchEntry(
+    "Auto scroll at chapter end",
+    1,
+    keywords: ["auto", "scroll", "chapter", "end"],
+  ),
+  _SettingsSearchEntry(
+    "Resume auto scroll after touch",
+    1,
+    keywords: ["auto", "scroll", "touch", "pause"],
+  ),
   _SettingsSearchEntry("Mouse scroll speed", 1, keywords: ["scroll"]),
   _SettingsSearchEntry("Number of images preloaded", 1, keywords: ["preload"]),
   _SettingsSearchEntry("Double tap to zoom", 1, keywords: ["gesture", "zoom"]),

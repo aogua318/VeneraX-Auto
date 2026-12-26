@@ -1311,12 +1311,14 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
   Widget buildAutoTurnBar() {
     final reader = context.reader;
     final scrolls = reader._autoTurnScrolls;
-    final key = scrolls ? 'autoScrollSpeed' : 'autoPageTurningInterval';
+    // FORK-HOOK: H-SCAFFOLD-AUTOBAR — scroll speed is ms per screen.
+    final key = scrolls ? autoScrollMsPerScreenSetting : 'autoPageTurningInterval';
     final value = scrolls
-        ? autoScrollSpeedOf(reader.effectiveSetting(key))
+        ? autoScrollMsPerScreenOf(reader.effectiveSetting(key))
         : autoTurnIntervalOf(reader.effectiveSetting(key));
-    final min = scrolls ? autoScrollSpeedMin : autoTurnIntervalMin;
-    final max = scrolls ? autoScrollSpeedMax : autoTurnIntervalMax;
+    final min = scrolls ? autoScrollMsPerScreenMin : autoTurnIntervalMin;
+    final max = scrolls ? autoScrollMsPerScreenMax : autoTurnIntervalMax;
+    final step = scrolls ? autoScrollMsPerScreenStep : 1;
 
     void set(int next) {
       appdata.settings.setEffectiveReaderSetting(
@@ -1344,12 +1346,12 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
           IconButton(
             tooltip: "Decrease".tl,
             icon: const Icon(Icons.remove),
-            onPressed: value > min ? () => set(value - 1) : null,
+            onPressed: value > min ? () => set(value - step) : null,
           ),
           SizedBox(
-            width: 40,
+            width: scrolls ? 84 : 40,
             child: Text(
-              scrolls ? '$value' : '${value}s',
+              scrolls ? '$value ms' : '${value}s',
               textAlign: TextAlign.center,
               style: ts.s14,
             ),
@@ -1357,7 +1359,7 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
           IconButton(
             tooltip: "Increase".tl,
             icon: const Icon(Icons.add),
-            onPressed: value < max ? () => set(value + 1) : null,
+            onPressed: value < max ? () => set(value + step) : null,
           ),
           const SizedBox(width: 4),
           TextButton(
