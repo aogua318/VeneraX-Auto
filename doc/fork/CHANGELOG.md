@@ -19,7 +19,7 @@
 - GitHub 同步：本地仓库已关联 `origin = https://github.com/aogua318/VeneraX-Auto.git`，已推送 `master`、`custom` 与基线 tag `upstream-3.0.6`；未推送任何发布 tag，未包含 keystore/key.properties。
 - 文档：新增 `doc/fork/BUILD_ENV.md`（完整构建工具清单、PowerShell 安装/验证命令、产物与校验方式、常见问题），`AGENTS.md` 环境章节同步引用并补充必需工具总览（Flutter 3.44.3、JDK 17/21、Android SDK platform 36/build-tools 36.0.0/NDK 28.0.13004108/platform-tools、Python 3、Rust 1.95+5 targets、Gradle 8.13）。
 
-### 待实现功能
+### 功能清单（3.1.0+273）
 - [x] 平滑自动滚动（毫秒/屏、触摸暂停恢复、章末停止/续滚、屏幕常亮）
 - [x] 外设按键映射（Android 手柄/DPAD/键盘/媒体键，自定义绑定）
 - [x] 组合翻章（首页/上一章、尾页/下一章；底部首/尾页按钮同逻辑）
