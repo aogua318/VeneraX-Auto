@@ -1,248 +1,117 @@
 <div align="center">
-  <img src="assets/new_logo.png" width="180" alt="VeneraX" />
-  <h1>VeneraX</h1>
+  <img src="assets/new_logo.png" width="180" alt="VeneraX Auto" />
+  <h1>VeneraX Auto</h1>
 
 [![Flutter](https://img.shields.io/badge/flutter-3.44.3-blue)](https://flutter.dev/)
-![AI-Driven](https://img.shields.io/badge/AI--Driven-Claude%20|%20Codex%20|%20DeepSeek-6e47ff)
-[![License](https://img.shields.io/github/license/Kyosee/VeneraX)](https://github.com/Kyosee/VeneraX/blob/master/LICENSE)
-[![Stars](https://img.shields.io/github/stars/Kyosee/VeneraX?style=flat)](https://github.com/Kyosee/VeneraX/stargazers)
-[![Release](https://img.shields.io/github/v/release/Kyosee/VeneraX)](https://github.com/Kyosee/VeneraX/releases)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/aogua318/VeneraX-Auto)](https://github.com/aogua318/VeneraX-Auto/releases)
 
   <p><a href="README.md">中文</a> | English</p>
 </div>
 
-VeneraX is a free, open-source comic reader for multiple platforms, maintained and enhanced from Venera.
+VeneraX Auto is an unofficial modified version of [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) (which is based on [venera-app/venera](https://github.com/venera-app/venera)). It adds a set of Android reading enhancements on top of VeneraX 3.0.6. **This repository is not the official VeneraX release** and is not affiliated with the upstream maintainers. It uses its own package ID and signing key, so it can be installed alongside official VeneraX.
 
 > [!CAUTION]
-> **VeneraX currently has no official website**
->
-> Beware of fake sites. **Only official source:** [Releases](https://github.com/Kyosee/VeneraX/releases)
+> **Download source:** the only release channel for this fork is [Releases](https://github.com/aogua318/VeneraX-Auto/releases). Do not download from unknown sources. The app bundles no comic sources.
 
-**[Download](#download--installation) · [Features](#new-features--improvements) · [Guide](doc/guide.en.md) · [Changelog](CHANGELOG_EN.md) · [Feedback](#feedback--contributions)**
+**Current version:** `3.1.0+273` (based on VeneraX `3.0.6+272`)
 
-> **Original Project:** This project is forked from [venera-app/venera](https://github.com/venera-app/venera).
+**[Download](#download--installation) · [Features added over upstream](#features-added-over-upstream-venerax-306) · [Usage](#usage) · [Building](#building) · [Feedback](#feedback--contributing) · [Changelog](doc/fork/CHANGELOG.md)**
 
 > [!IMPORTANT]
-> **Read the [VeneraX User Agreement and Disclaimer](#venerax-user-agreement-and-disclaimer) before use** for information about the Software’s features, third-party service risks and data processing. This Notice adds no license restrictions beyond the GNU GPLv3; any separate consent to data processing required by law must still be obtained.
+> Read the User Agreement & Disclaimer inside the app and the [upstream disclaimer](#venerax-user-agreement-and-disclaimer) preserved at the end of this file before use. This project is licensed under GNU GPLv3; see [LICENSE](LICENSE).
 
 ## Download & Installation
 
-**[Download the latest release](https://github.com/Kyosee/VeneraX/releases/latest)** · [All releases](https://github.com/Kyosee/VeneraX/releases)
+**[Latest release](https://github.com/aogua318/VeneraX-Auto/releases/latest)** · [All releases](https://github.com/aogua318/VeneraX-Auto/releases)
 
-Choose a package for your operating system and processor architecture, and read the installation notes for that release.
+This repository currently ships **Android APKs** (other platform sources remain, but are not built/verified as fork releases here):
 
-You need to sign the HarmonyOS package yourself before installing it.\
-[Installation and signing](doc/harmonyos-testing.en.md) · [Source builds and adaptation](doc/harmonyos.en.md)
+| Package | Device |
+|---|---|
+| `VeneraX-3.1.0-arm64-v8a.apk` | Most modern Android phones/tablets (recommended) |
+| `VeneraX-3.1.0-armeabi-v7a.apk` | Older 32-bit devices |
+| `VeneraX-3.1.0-x86_64.apk` | Android emulators / x86_64 devices |
+| `VeneraX-3.1.0.apk` | Universal APK (all ABIs, larger) |
 
-<details>
-<summary><b>Linux AppImage installation</b></summary>
+- **App identity:** name `VeneraX Auto`, package `io.github.kyosee.venera.auto`, independent signing certificate.
+- **Coexistence:** installs alongside official VeneraX (`io.github.kyosee.venera`) with separate app data.
+- **Old Auto builds:** if a previous VeneraX Auto build with a different signing key is installed, uninstall it first (this clears app data; export a backup first).
+- **In-app updates are disabled:** this fork does not check for or download upstream updates. Get new versions from this repository's Releases.
+- No comic sources are bundled; online reading requires compatible source scripts configured by the user.
 
-Download `VeneraX-<version>-x86_64.AppImage` (64-bit Intel / AMD) or `VeneraX-<version>-aarch64.AppImage` (ARM64) from [Releases](https://github.com/Kyosee/VeneraX/releases). Make it executable and run it directly:
-
-```bash
-chmod +x VeneraX-<version>-x86_64.AppImage
-./VeneraX-<version>-x86_64.AppImage
-```
-
-Replace the version and architecture in these examples. AppImages bundle GTK, WebKitGTK, ONNX Runtime and tray libraries, and are built on Ubuntu 22.04. They require glibc 2.35 or newer, desktop graphics drivers and X11 / XWayland; older glibc and musl-based systems such as Alpine are not supported. If FUSE is unavailable, extract and run:
-
-```bash
-./VeneraX-<version>-x86_64.AppImage --appimage-extract
-./squashfs-root/AppRun
-```
-
-To update, download the new AppImage and replace the old file. Application data stays in the existing user data directory.
-
-</details>
-
-## New Features & Improvements
-
-<details open>
-<summary><b>View all features</b></summary>
-
-> This list reflects the current main branch. See the [changelog](CHANGELOG_EN.md) for the features included in each release.
+## Features added over upstream VeneraX 3.0.6
 
 ### Reading
+- [x] **Smooth auto scroll**: constant-speed scrolling in continuous modes, configured as milliseconds per screen (default `5000ms`, range `100–600000ms`), with touch pause/resume option, stop-or-continue at chapter end, and keep-screen-on while reading.
+- [x] **Next-page behavior**: in continuous modes, choose full-page jump (page-head aligned) or fixed-distance scroll (10%–100% of screen height); tap, volume keys, hardware keys and timed page turning share the same logic.
+- [x] **Combined chapter navigation**: bottom first/last page buttons and hardware actions share one rule — return to the chapter's first/last page first, and switch to the previous/next chapter only when already there.
+- [x] **Auto-switch book at book end**: when turning chapters, using volume keys, floating arrows, first/last buttons, or auto-scrolling at the last chapter, switch to the neighboring comic in local favorites if there is no previous/next chapter; loading/failed chapters never trigger a wrong switch.
+- [x] **Key-based speed control**: map speed-up / slow-down auto-scroll actions to hardware keys, changing speed by ±100ms immediately.
+- [x] **Set current page as cover**: new item in the reader's top overflow menu using the current page's original image (first image on multi-image pages); the long-press image menu entry is preserved.
+- [x] **Unified arrow-key turning**: continuous-mode arrow keys now use the same page-turn logic as tap/volume keys.
 
-- [x] Seamless continuous-chapter reading
-- [x] Adaptive reading mode: recognizes webtoons and paged comics and automatically chooses a suitable reading mode
-- [x] Chapter read-status changes
-- [x] Custom chapter order: sort chapters in bulk by name, in reverse or by folder modified time, hide duplicate chapters; the order syncs
-- [x] Auto page turning adds a steady scroll mode, plus an option to keep the screen on while reading
-- [x] Night-view mode (warm/black/dim-red overlay, adjustable intensity)
-- [x] Reading background color (per-comic)
-- [x] E-ink screen support (experimental): full refresh on page turn to clear ghosting, and the system ripple page turn on iReader devices
+### Input devices & gamepad (Android)
+- [x] **Hardware key mapping**: map gamepad, DPAD, keyboard and media keys (headset inline controls) to page turn, chapter turn, combined navigation, toggle auto-scroll, speed up/down, back and more; custom bindings, removal and reset-to-default are supported, with default bindings for gamepad/DPAD/media keys.
+- [x] **Jump N pages**: new forward/backward jump actions sharing `inputJumpPageCount` (default 10, range 1–999, clamped within the chapter).
+- [x] **In-app persistent focus & gamepad confirm**: outside the reader, DPAD moves focus, A confirms and B goes back; inside the reader the original behavior is kept; mapping adds a `confirm` action.
 
-### Library management
+### Interface
+- [x] **Favorites view toggle**: independent list/grid view switch on the favorites page (`favoritesViewMode`), compatible with existing sorting, filtering and search.
 
-- [x] Improved local library, follow-updates & favorites; follow updates across several favorite folders, with a check interval, a check on startup and a daily scheduled check
-- [x] Read-later
-- [x] Multiple library management
-- [x] Custom collections: read comics published as separate volumes or parts as one, across sources
-- [x] Reading statistics: tracks reading time with a reading calendar and trends, monthly and custom date ranges, sorting and swipe-to-delete
-- [x] Draw a comic: pick a random comic from your favorites, with a selectable scope
-- [x] Import local PDF comics
-- [x] Custom comic cache directory
-- [x] Customizable automatic history cleanup
+### Fixes
+- Fixed directional focus entering sidebar buttons across nested FocusScopes (`GamepadFocusTraversalPolicy`).
+- Android `MainActivity` no longer depends on `file_selector_android`'s internal `FileUtils`; it uses a local document-path resolver, avoiding compile/R8 issues after plugin updates.
 
-### Sync & privacy
+> All other upstream 3.0.6 features (seamless continuous chapters, adaptive reading, AI translation, WebDAV sync, follow updates, local comics/PDF, reading statistics, e-ink, desktop widgets, etc.) are retained; see the [upstream README](https://github.com/Kyosee/VeneraX/blob/master/README.md) and `CHANGELOG.md`.
 
-- [x] Improved WebDAV backup & sync, with a per-item choice of settings to skip
-- [x] Quick WebDAV config sync across devices via QR code
-- [x] WebDAV comic library (experimental)
-- [x] App lock adds PIN, password and pattern unlock
+## Usage
 
-### Translation & image quality
+Detailed rules and defaults for the added features are in [`doc/fork/REQUIREMENTS.md`](doc/fork/REQUIREMENTS.md) (Chinese). Main entry points:
 
-- [x] AI page translation while reading (experimental): images and OCR stay on-device, and only recognized text is sent to an LLM you configure; beginner provider templates/model fetching plus advanced custom settings, resource-saving/balanced/fast presets, whole-chapter pre-translation, smart erase and bounded text layout; Traditional Chinese (including vertical text), custom target languages, custom translation API scripts, and a "Translated Comics" section on the home page
-- [x] Simple image-quality enhancement, with a live before/after preview
+- **Auto scroll / next-page behavior**: Reader settings → "Auto turning & preload": set auto turning mode to "Scroll" to configure ms per screen, chapter-end behavior and resume-after-touch; continuous modes offer the "Next page behavior" choice.
+- **Hardware key mapping (Android)**: Reader settings → "Hardware Key Mapping"; tap an action and press any key to bind, tap a chip to remove, use the top-right action to reset.
+- **First/last page & combined navigation**: bottom first/last buttons (following reading direction) and mapped hardware actions; floating arrows/volume keys switch to the neighboring favorite comic when no chapter remains.
+- **Set current page as cover**: Reader top overflow menu → "Set current page as cover".
+- **Favorites view toggle**: view-switch button on the favorites page.
+- **Gamepad/DPAD focus**: use directional keys to move focus and confirm/back keys outside the reader.
 
-### Platform & interface
+Upstream guides:
 
-- [x] HarmonyOS support with a dedicated installation package
-- [x] Home-screen widgets for recent reading, followed comics, available updates and local comics on Android, HarmonyOS service cards, iOS and macOS; availability on Apple platforms depends on signing and sideloading
-- [x] App icon shortcuts: long-press to open Favorites, Follow Updates, History and Search on Android, iOS and HarmonyOS
-- [x] First-use setup for language, permissions, backup restoration and WebDAV
-- [x] Task system with background execution and related views
-- [x] Android background downloads, follow-update checks and comic import/export; HarmonyOS background follow-update checks and pre-translation
-- [x] Windows tray minimize
-- [x] Customizable desktop keyboard shortcuts: fullscreen, page turning, chapter switching, reading menu and more; Windows global shortcuts can hide the app to the tray or bring its window back
-- [x] Automatic update checks and incremental updates on Windows and Android APK: matching patches reduce download size, with a full-package option available
-- [x] Abnormal-exit diagnostics and startup recovery: export redacted diagnostic reports and choose safe mode after repeated startup failures
-- [x] Long-press to reorder the home screen's function modules
-- [x] Redesigned selected pages with improved layouts and interactions
-
-</details>
-
-## Guide
-
-Setup steps and interactions for each feature are documented in the **[guide](doc/guide.en.md)**. It is also available in the app under Settings → About → Guide.
-
-For the OCR weights, dictionaries and optional dialogue detector, see [Translation model sources and licenses](doc/model-notices.en.md).
-
-### First Launch and Upgrade Notice
-
-The app shows onboarding once only for a fresh installation with no local application data: first read the agreement in a selectable language, then choose the interface language and review basic permissions, and finally choose whether to import a backup or configure WebDAV. Optional setup can be skipped. Users with existing data receive a one-time notice for this agreement version after upgrading and do not repeat new-user onboarding.
-
-The accepted agreement version, acceptance time, and reading language are stored on this device. Routine app updates do not repeat the prompt. Material agreement changes show a summary and the full new text for renewed acceptance. Importing a backup or restoring from WebDAV cannot accept the agreement on this device. Declining or leaving it unconfirmed does not delete existing data; when app lock is enabled, unlock comes first. Maintainers changing material terms must update the agreement version, date, change summary, and all supported translations together.
-
-System permissions, WebDAV, translation and any other data processing that legally requires separate consent are chosen or authorized separately. Accepting the agreement does not replace those authorizations.
-
-On desktop, step three shows “Features and access” without inactive permission controls. It explains network and system restrictions, in-app task progress, and file selection during import and export; protected folders may still require system confirmation. Android and HarmonyOS retain the supported notification permission action.
-
-### Changelog
-
-Open **Settings → About & help → Version and updates → Changelog** to read notes for the installed version and earlier stable releases offline. The update dialog shows what’s new when an update is available. The online **[Changelog](CHANGELOG_EN.md)** updates automatically after each stable release.
-
-### Migration
-
-If migrating from [venera-app/venera](https://github.com/venera-app/venera), use a separate WebDAV sync directory. Back up your old data before migrating.
-
-## Feedback & Contributions
-
-Report app bugs and suggest features in [Issues](https://github.com/Kyosee/VeneraX/issues). Include the app version, operating system and device information, and steps to reproduce the problem.
-
-Submit code improvements through [Pull requests](https://github.com/Kyosee/VeneraX/pulls).
+- [Upstream guide (Chinese)](doc/guide.zh.md) / [English](doc/guide.en.md)
+- [Translation model sources & licenses](doc/model-notices.en.md)
 
 ## Building
 
-<details>
-<summary><b>Local build</b></summary>
+Full build environment, tool versions (Flutter 3.44.3, JDK, Android SDK/NDK, Python, Rust 1.95 with targets, Gradle) and PowerShell setup commands are documented in **[`doc/fork/BUILD_ENV.md`](doc/fork/BUILD_ENV.md)**.
 
-1. Install [Flutter](https://flutter.dev/docs/get-started/install)
-2. Clone the repository and run `flutter pub get`
-3. Build for your platform:
+Quick steps (Android):
 
 ```bash
-flutter build apk        # Android
-flutter build windows    # Windows
-flutter build linux      # Linux
-flutter build macos      # macOS
+flutter pub get
+flutter analyze
+flutter build apk --release
 ```
 
-Android needs a signing key first — see "Android signing" in the next section.
+- Required signing setup: copy `android/key.properties.example` to `android/key.properties` and provide your own release keystore (never commit it).
+- Outputs are written to `build/app/outputs/apk/release/VeneraX-<version>-<abi>.apk`.
+- The repository's GitHub Actions files come from upstream and have not been adapted for this fork (signature-continuity checks, all-platform asset requirements, etc.). Fork APKs are currently built locally and uploaded manually to GitHub Releases; see [`doc/fork/UPSTREAM_SYNC.md`](doc/fork/UPSTREAM_SYNC.md).
 
-Build Linux AppImages on Ubuntu 22.04 for the matching architecture. In addition to Flutter's Linux build dependencies, install `webkit2gtk-4.1 libayatana-appindicator3-dev librsvg2-dev libglib2.0-bin glib-networking`. After `flutter build linux --release`, run `python3 linux/appimage/build.py x64` (`arm64` for ARM64). Output is in `build/linux/<architecture>/release/appimage/`. Packaging downloads linuxdeploy and its GTK plugin and requires internet access.
+## Feedback & Contributing
 
-</details>
+- Report fork bugs and feature requests via this repository's [Issues](https://github.com/aogua318/VeneraX-Auto/issues) (use the provided templates; do not include accounts, cookies, tokens, keys or private site details).
+- Code improvements are welcome via [Pull requests](https://github.com/aogua318/VeneraX-Auto/pulls).
+- For upstream-only features, check the [upstream VeneraX issue tracker](https://github.com/Kyosee/VeneraX/issues); this repository maintains fork changes and Android release builds only.
 
-<details>
-<summary><b>Building on your own GitHub</b></summary>
+## License
 
-After forking, you can produce installers with GitHub Actions without setting up a local toolchain.
+This project is a modified version of VeneraX / Venera and is licensed under the **GNU General Public License v3.0**; see [LICENSE](LICENSE) for copyright, license and warranty notices. When redistributing modified builds, keep the upstream attribution and disclaimer and follow GPLv3.
 
-**1. Enable Actions**
+## User Agreement & Disclaimer
 
-Workflows are disabled in a fresh fork. Open the Actions tab and enable them.
+> The following is the upstream VeneraX User Agreement and Disclaimer, preserved verbatim (it matches the agreement shown in the app). This fork is an unofficial modified build that adds local features and disables in-app update checks.
 
-**2. Build a single platform**
-
-Actions → **Build ALL** → Run workflow → pick `windows` / `linux` / `macos` / `ios` / `android` under platform. Download the result from that run's Artifacts.
-
-Linux builds produce deb and Arch packages plus AppImages. The AppImages are in `appimage_build` (x86_64) and `appimage_arm64_build` (ARM64); version-tag builds attach them to the Release automatically.
-
-CI also launches both AppImages in Ubuntu 22.04 containers without system GTK or WebKit, then exercises the real web login flow to verify page JavaScript and native callbacks. Screenshots and logs are in `appimage_smoke_x64` and `appimage_smoke_arm64`. To retest existing packages, select `linux` and set `appimage_run_id` to the original build run ID; leave it empty to build and test normally.
-
-Windows, Linux, macOS and iOS build with no configuration, but the output is unsigned:
-
-- iOS produces an unsigned ipa; sign it yourself before sideloading.
-- macOS produces an unsigned, un-notarized dmg; right-click → Open the first time.
-
-**3. Android signing**
-
-Android requires your own signing key, otherwise the build fails outright. Generate one:
-
-```bash
-keytool -genkey -v -keystore venera.jks -keyalg RSA -keysize 2048 -validity 10000 -alias venera
-base64 -w0 venera.jks    # use base64 -i venera.jks on macOS
-```
-
-Add four secrets under Settings → Secrets and variables → Actions:
-
-| Name | Value |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | output of the base64 command above |
-| `ANDROID_KEYSTORE_PASSWORD` | keystore password |
-| `ANDROID_KEY_ALIAS` | alias, `venera` in the example |
-| `ANDROID_KEY_PASSWORD` | key password |
-
-For local builds, put the same values in `android/key.properties` (the file is never committed):
-
-```properties
-storeFile=/absolute/path/venera.jks
-storePassword=your keystore password
-keyAlias=venera
-keyPassword=your key password
-```
-
-**Note:** an APK you sign yourself has a different certificate from the released build, so it cannot be installed over it — you must uninstall first. Uninstalling erases app data, so export a backup from inside the app beforehand.
-
-**4. Repoint the update check**
-
-If you intend to distribute your builds, you must first edit the two constants at the top of [`lib/pages/settings/about.dart`](lib/pages/settings/about.dart):
-
-```dart
-const kUpdateRepoOwner = 'Kyosee';
-const kUpdateRepoName = 'VeneraX';
-```
-
-Change them to your own username and repository name. They determine where the app checks for updates, downloads packages, fetches new release notes and opens the repository and release pages. The offline changelog uses [release notes](release-notes/README.md) bundled with the app.
-
-Leaving them unchanged has two consequences: on startup ("Check for updates on startup" is on by default) the app queries this repository's latest release, so your own releases are never detected; and on Windows, clicking "Update Now" installs this repository's build over yours, replacing your version with ours.
-
-**5. Tag-triggered releases (optional)**
-
-Pushing a `v*` tag builds every platform and creates a Release. Three things need attention in a fork:
-
-- `release-notes/<tag>.en.md` and `release-notes/<tag>.zh-CN.md` must exist and be non-empty.
-- The tag must equal `v` plus the version in `pubspec.yaml` (excluding anything after `+`).
-- The `Verify Android signature continuity` step compares the APK certificate against the previous Release. A fork has no previous Release, so this step always fails — and since Release depends on every platform build, one failure means no assets at all. Remove that step before your first release.
-
-Also: the two `Update_AltStore_*` jobs commit an AltStore manifest back to master and can be deleted if unused; private repos may never get an `ubuntu-22.04-arm` runner and queue forever, so `Build_Linux_ARM64` can be dropped there.
-
-</details>
-
-## VeneraX User Agreement and Disclaimer
+### VeneraX User Agreement and Disclaimer
 
 Agreement version: 1 · Updated: 2026-11-10
 
@@ -308,18 +177,10 @@ This Notice provides information about the Software’s features, risks associat
 
 </details>
 
-## Star History
-
-<a href="https://www.star-history.com/?type=date&repos=Kyosee%2FVeneraX">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&theme=dark&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
-  </picture>
-</a>
 
 ## Acknowledgements
 
-- [Venera](https://github.com/venera-app/venera): The upstream project of VeneraX. Thanks to its developers and contributors.
+- [VeneraX](https://github.com/Kyosee/VeneraX): the upstream project this fork is based on. Thanks to its maintainers and contributors.
+- [Venera](https://github.com/venera-app/venera): the upstream project of VeneraX. Thanks to its developers and contributors.
 - [EhTagTranslation](https://github.com/EhTagTranslation/Database): Chinese translations of comic tags.
-- Thanks to everyone who reports issues, tests, or contributes code to VeneraX.
+- Thanks to everyone who reports issues, tests, or contributes to upstream and this fork.

@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 已有反馈与处理进展 / Existing issues
-    url: https://github.com/Kyosee/VeneraX/issues?q=is%3Aissue
-    about: 先搜关键词，已关闭的问题也可能有答案。 / Search both open and closed issues before submitting.
+    url: https://github.com/aogua318/VeneraX-Auto/issues?q=is%3Aissue
+    about: 先搜索关键词，已关闭的问题也可能有答案。 / Search both open and closed issues before submitting.
   - name: 版本下载与更新说明 / Releases
-    url: https://github.com/Kyosee/VeneraX/releases
-    about: 查看可用版本、修复内容与安装包。 / Check available builds, fixes and downloads.
+    url: https://github.com/aogua318/VeneraX-Auto/releases
+    about: 查看 VeneraX Auto 的 Android 安装包、修复内容与更新说明。 / Check VeneraX Auto Android builds, fixes and release notes.
+  - name: 上游 VeneraX / Upstream VeneraX
+    url: https://github.com/Kyosee/VeneraX
+    about: 上游项目（非本仓库官方）。继承自上游的通用功能可参考上游说明与反馈渠道。 / Upstream project (not this fork). Check upstream docs/issues for inherited features.

@@ -1,7 +1,7 @@
 name: 故障反馈 / Bug report
 description: 已有功能出错、闪退或卡顿，用这个入口。 / Something is broken, crashing or slow.
 title: "[Bug]: "
-labels: ["bug🐞"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
@@ -9,14 +9,14 @@ body:
         **哪里出错了？** 标题写清“操作 + 异常”，例如“切回竖屏后，阅读图片短暂拉伸”。一条反馈只描述一个问题。
         **What went wrong?** Name the action and symptom in the title, and keep each report to one problem.
 
-        先[搜索已有反馈](https://github.com/Kyosee/VeneraX/issues?q=is%3Aissue)，再用本仓库 [Releases](https://github.com/Kyosee/VeneraX/releases) 中最新适用版本确认。无法更新或启动时，直接说明情况即可。
+        先[搜索已有反馈](https://github.com/aogua318/VeneraX-Auto/issues?q=is%3Aissue)，再用本仓库 [Releases](https://github.com/aogua318/VeneraX-Auto/releases) 中最新适用版本确认。无法更新或启动时，直接说明情况即可。
         Search existing reports and check the latest applicable release. If updating or starting the app fails, explain below.
 
         <details>
         <summary>提交范围与隐私 / Scope and privacy</summary>
 
-        这里只处理本仓库发布的 VeneraX 应用本体问题，不受理其他构建、配置文件、源站或源脚本的问题；应用没有内置漫画源。
-        Only VeneraX builds published here are supported. Other builds, configuration files, websites and source scripts are outside this repository's scope; no comic sources are bundled.
+        这里只处理本仓库发布的 VeneraX Auto 应用本体问题，不受理其他构建、配置文件、源站或源脚本的问题；应用没有内置漫画源。
+        Only VeneraX Auto builds published here are supported. Other builds, configuration files, websites and source scripts are outside this repository's scope; no comic sources are bundled.
 
         Issue 与附件公开。请移除站点名称及地址、解析代码、账号、Cookie、Token 和密钥。不要发布其他项目、其他版本或扩展仓库的地址，此类内容会被移除。
         Reports and attachments are public. Remove site names, addresses, parsing code, accounts, cookies, tokens and keys. Links to other projects, versions or extension repositories will be removed.
@@ -86,9 +86,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: VeneraX 版本 / App version
+      label: VeneraX Auto 版本 / App version
       description: 在“设置 > 关于与帮助”查看；注明正式版或测试版，不要只写“最新版”。无法启动时填安装包版本。 / Copy the exact version from Settings > About & help or the installer, including stable or beta.
-      placeholder: "例如：3.0.0，Releases 正式版 / 3.0.0, stable release"
+      placeholder: "例如：3.1.0 (273)，本仓库 Releases 正式版 / 3.1.0 (273), stable release"
     validations:
       required: true
   - type: dropdown

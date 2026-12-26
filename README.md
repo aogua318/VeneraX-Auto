@@ -1,248 +1,117 @@
 <div align="center">
-  <img src="assets/new_logo.png" width="180" alt="VeneraX" />
-  <h1>VeneraX</h1>
+  <img src="assets/new_logo.png" width="180" alt="VeneraX Auto" />
+  <h1>VeneraX Auto</h1>
 
 [![Flutter](https://img.shields.io/badge/flutter-3.44.3-blue)](https://flutter.dev/)
-![AI-Driven](https://img.shields.io/badge/AI--Driven-Claude%20|%20Codex%20|%20DeepSeek-6e47ff)
-[![License](https://img.shields.io/github/license/Kyosee/VeneraX)](https://github.com/Kyosee/VeneraX/blob/master/LICENSE)
-[![Stars](https://img.shields.io/github/stars/Kyosee/VeneraX?style=flat)](https://github.com/Kyosee/VeneraX/stargazers)
-[![Release](https://img.shields.io/github/v/release/Kyosee/VeneraX)](https://github.com/Kyosee/VeneraX/releases)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/aogua318/VeneraX-Auto)](https://github.com/aogua318/VeneraX-Auto/releases)
 
   <p>中文 | <a href="README_EN.md">English</a></p>
 </div>
 
-VeneraX 是一款免费开源的多平台漫画阅读应用，基于 Venera 持续维护与增强。
+VeneraX Auto 是基于 [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX)（其上游为 [venera-app/venera](https://github.com/venera-app/venera)）的第三方修改版，在 VeneraX 3.0.6 的基础上为 Android 阅读体验增加了一组增强功能。**本仓库不是 VeneraX 官方版本**，也不代表上游维护者；应用采用独立包名与独立签名，可与官方 VeneraX 同时安装。
 
 > [!CAUTION]
-> **VeneraX 暂无任何官方网站**
->
-> 请勿从不明渠道下载。**唯一官方下载渠道**：[Releases](https://github.com/Kyosee/VeneraX/releases)
+> **下载渠道**：本仓库唯一发布渠道为本仓库的 [Releases](https://github.com/aogua318/VeneraX-Auto/releases)。请勿从不明渠道下载；应用不内置任何漫画源。
 
-**[下载](#下载与安装) · [功能](#新功能优化) · [使用说明](doc/guide.zh.md) · [更新日志](CHANGELOG.md) · [反馈](#反馈与贡献)**
+**当前版本：** `3.1.0+273`（基于 VeneraX `3.0.6+272`）
 
-> **原始项目：** 本项目 fork 自 [venera-app/venera](https://github.com/venera-app/venera)。
+**[下载与安装](#下载与安装) · [相对上游的新增功能](#相对上游-venerax-306-的新增功能) · [使用说明](#使用说明) · [构建](#构建) · [反馈与贡献](#反馈与贡献) · [更新记录](doc/fork/CHANGELOG.md)**
 
 > [!IMPORTANT]
-> **使用前请阅读[《VeneraX 用户协议与免责声明》](#venerax-用户协议与免责声明)**，了解软件功能、第三方服务风险及数据处理情况。本说明不增加 GNU GPLv3 之外的许可限制；依法需要另行取得的数据处理同意仍须单独办理。
+> 使用前请阅读应用内《用户协议与免责声明》及本文末尾沿用的[上游协议](#用户协议与免责声明)。本项目遵循 GNU GPLv3，详见 [LICENSE](LICENSE)。
 
 ## 下载与安装
 
-**[下载最新版本](https://github.com/Kyosee/VeneraX/releases/latest)** · [全部版本](https://github.com/Kyosee/VeneraX/releases)
+**[下载最新版本](https://github.com/aogua318/VeneraX-Auto/releases/latest)** · [全部版本](https://github.com/aogua318/VeneraX-Auto/releases)
 
-请按系统和处理器架构选择安装包，并查看对应版本的安装说明。
+本仓库当前提供 **Android APK**（其他平台源码仍保留，但未作为本 fork 产物验证/发布）：
 
-鸿蒙版（HarmonyOS）需自行签名后安装。\
-[安装与签名说明](doc/harmonyos-testing.md) · [从源码构建与适配](doc/harmonyos.md)
+| 安装包 | 适用设备 |
+|---|---|
+| `VeneraX-3.1.0-arm64-v8a.apk` | 绝大多数现代 Android 手机/平板（推荐） |
+| `VeneraX-3.1.0-armeabi-v7a.apk` | 较旧的 32 位设备 |
+| `VeneraX-3.1.0-x86_64.apk` | Android 模拟器 / x86_64 设备 |
+| `VeneraX-3.1.0.apk` | Universal 全架构包（体积较大） |
 
-<details>
-<summary><b>Linux AppImage 安装说明</b></summary>
+- **应用身份**：应用名 `VeneraX Auto`，包名 `io.github.kyosee.venera.auto`，独立签名证书。
+- **与官方共存**：可同时安装官方 VeneraX（`io.github.kyosee.venera`），数据目录互相独立。
+- **旧版 Auto 提示**：如果手机已安装过签名不同的旧版 VeneraX Auto，需要先卸载旧版（会清除应用数据，请先在应用内导出备份）。
+- **应用内更新已禁用**：本 fork 不检查/下载上游更新，新版本请回到本仓库 Releases 获取。
+- 应用不内置漫画源；网络阅读需自行配置兼容的漫画源脚本。
 
-在 [Releases](https://github.com/Kyosee/VeneraX/releases) 下载 `VeneraX-<版本>-x86_64.AppImage`（Intel / AMD 64 位）或 `VeneraX-<版本>-aarch64.AppImage`（ARM64）。赋予执行权限后直接运行，无需安装 deb 包：
+## 相对上游 VeneraX 3.0.6 的新增功能
 
-```bash
-chmod +x VeneraX-<版本>-x86_64.AppImage
-./VeneraX-<版本>-x86_64.AppImage
-```
+### 阅读增强
+- [x] **平滑自动滚动**：连续阅读模式下恒速滚动，速度按“每屏毫秒数”设置（默认 `5000ms`，可调 `100–600000ms`）；支持触摸暂停/恢复开关、章末停止或续滚、阅读时屏幕常亮。
+- [x] **下一页行为设置**：连续模式下可选“整页跳转（页首对齐）”或“固定距离滚动”（10%–100% 屏高）；点按、音量键、硬件按键、定时翻页共用同一逻辑。
+- [x] **组合翻章**：底部首/尾页按钮与硬件动作统一逻辑——不在本章首页（尾页）时先回首页（尾页），已在时切换上一章（下一章）。
+- [x] **章末自动切本**：翻章、音量键、悬浮按钮、首/尾页、自动滚动到章末时，若无上/下一章则自动切换到本地收藏夹中的上/下一本；章节加载中/失败不会误切。
+- [x] **按键调速**：可将“加快/减慢自动滚动”映射到硬件按键，每次 ±100ms 即时生效。
+- [x] **当前页设为封面**：阅读器顶部更多菜单新增“当前页设为封面”，使用当前页原始图（多图页取第一张）；保留长按图片菜单的设封面入口。
+- [x] **方向键翻页统一**：连续模式方向键使用与点按/音量键相同的翻页逻辑。
 
-请替换示例中的版本号和架构。AppImage 包含 GTK、WebKitGTK、ONNX Runtime 及托盘运行库，基于 Ubuntu 22.04 构建；需要 glibc 2.35 或更新版本、桌面图形驱动及 X11／XWayland，不支持旧版 glibc 或 Alpine 等 musl 系统。系统缺少 FUSE 时可解包运行：
+### 外设与手柄（Android）
+- [x] **外设按键映射**：手柄、DPAD、键盘、媒体键（耳机线控）可映射为翻页、翻章、组合翻章、开关自动滚动、加快/减慢自动滚动、返回等动作；支持自定义绑定、删除与恢复默认，默认已提供手柄/DPAD/媒体键绑定。
+- [x] **一次性跳 x 页**：按键映射新增向前/向后跳页动作，共用可配置页数 `inputJumpPageCount`（默认 10，范围 1–999，章内夹取）。
+- [x] **应用内常驻焦点与手柄确认**：非阅读器界面支持 DPAD 移动焦点、确认键（A）确认、返回键（B）返回；阅读器内保持原有按键行为；映射新增 `confirm` 动作。
 
-```bash
-./VeneraX-<版本>-x86_64.AppImage --appimage-extract
-./squashfs-root/AppRun
-```
+### 界面
+- [x] **收藏页视图切换**：收藏页支持独立的列表/网格视图切换（设置键 `favoritesViewMode`），兼容现有排序、筛选与搜索。
 
-更新时下载新版 AppImage 并替换旧文件；应用数据仍保存在原有用户数据目录。
+### 修复
+- 修复方向焦点跨嵌套 FocusScope 进入侧边栏按钮的问题（`GamepadFocusTraversalPolicy`）。
+- Android 原生 `MainActivity` 不再依赖 `file_selector_android` 内部 `FileUtils`，改为本地文档路径解析实现，避免插件升级导致编译/R8 问题。
 
-</details>
-
-## 新功能&优化
-
-<details open>
-<summary><b>查看完整功能列表</b></summary>
-
-> 以下功能以当前主线为准。各版本支持的功能请查看对应的[更新日志](CHANGELOG.md)。
-
-### 阅读体验
-
-- [x] 连续章节无缝阅读
-- [x] 自适应阅读模式：识别条漫与页漫，自动选择合适的阅读方式
-- [x] 章节阅读状态变更
-- [x] 自定义章节顺序：可按名称、倒序或目录修改时间批量排序，可隐藏重复章节，设置随同步
-- [x] 自动翻页新增匀速滚动模式，可设置阅读时屏幕常亮
-- [x] 夜览模式
-- [x] 阅读背景色（可按漫画设置）
-- [x] 墨水屏适配（实验性）：翻页时全屏刷新清残影，掌阅设备支持系统水波纹翻页
-
-### 漫画管理
-
-- [x] 本地、追更、收藏优化；追更可同时追多个收藏夹，可设检查间隔、启动时检查与每日定时检查
-- [x] 稍后阅读功能
-- [x] 支持多库管理
-- [x] 自定义合集：把分卷、分部发布的多本漫画合成一本阅读，可跨来源
-- [x] 阅读统计：记录阅读时长，提供阅读日历与趋势，支持按月或自定义日期范围查看、排序与滑动删除
-- [x] 抽一本：从收藏中随机抽取一本，可选抽取范围
-- [x] 导入本地 PDF 漫画
-- [x] 自定义漫画缓存目录
-- [x] 支持自定义自动清理历史记录
-
-### 同步与隐私
-
-- [x] WebDAV 备份与同步优化，可逐项选择不参与同步的设置
-- [x] 支持多设备通过扫码方式快速同步webdav配置信息
-- [x] WebDAV 漫画库（实验性）
-- [x] 应用锁新增 PIN 码、密码、手势解锁
-
-### 翻译与画质
-
-- [x] 阅读时 AI 翻译（实验性）：图片与 OCR 均在本机处理，仅将识别文字发送到用户自行配置的 LLM；服务商支持新手模板/模型拉取与高级自定义，提供省资源、均衡、快速档位，支持整章预翻译、智能消字与受限区域嵌字；支持繁体中文（含竖排）、自定义目标语言与自定义翻译接口脚本，主页可查看已翻译漫画
-- [x] 简易画质增强功能，支持原图与增强效果实时对比预览
-
-### 平台与交互
-
-- [x] 支持鸿蒙系统（HarmonyOS），提供独立鸿蒙安装包
-- [x] 桌面小组件：最近阅读、追更、有更新、本地漫画，支持 Android、HarmonyOS 服务卡片、iOS 和 macOS；Apple 平台可用性取决于签名与侧载方式
-- [x] 应用图标快捷入口：长按图标打开收藏、追更、历史与搜索，支持 Android、iOS 和 HarmonyOS
-- [x] 首次使用引导：协助配置语言、权限、备份恢复与 WebDAV
-- [x] 新增任务功能，支持后台执行任务及相关视图界面
-- [x] 支持 Android 端后台下载、追更检查、导入/导出漫画；支持鸿蒙端后台追更与预翻译
-- [x] 支持 Windows 端托盘最小化
-- [x] 桌面端自定义快捷键：全屏、翻页、切换章节、阅读菜单等均可自由设置；Windows 可用全局快捷键隐藏到托盘或唤回窗口
-- [x] Windows 与 Android APK 自动检查更新，支持增量更新；有匹配补丁时减少下载体积，也可选择完整安装包
-- [x] 异常诊断与启动恢复：支持导出脱敏诊断报告，连续启动异常时提供安全模式
-- [x] 支持主界面长按自定义功能区排序
-- [x] 部分页面重新设计，优化界面布局与交互体验
-
-</details>
+> 上游 3.0.6 的其余功能（连续章节阅读、自适应阅读、AI 翻译、WebDAV 同步、追更、本地漫画/PDF、阅读统计、墨水屏、桌面小组件等）均保留；详见[上游 README](https://github.com/Kyosee/VeneraX/blob/master/README.md)与 `CHANGELOG.md`。
 
 ## 使用说明
 
-各功能的配置步骤与操作方式详见 **[使用说明](doc/guide.zh.md)**。应用内亦可查阅：设置 → 关于 → 使用说明。
+新增功能的具体规则与默认值见 [`doc/fork/REQUIREMENTS.md`](doc/fork/REQUIREMENTS.md)；主要入口：
 
-漫画翻译所用的权重、字典和可选对白检测器见[模型来源与许可](doc/model-notices.zh.md)。
+- **自动滚动 / 下一页行为**：阅读器设置 →「自动翻页与预加载」：自动翻页模式选“滚动”，即可设置每屏毫秒数、章末行为、触摸后是否恢复；连续模式可选“下一页行为”。
+- **外设按键映射（Android）**：阅读器设置 →「外设按键映射」，点击动作后按任意键捕获，点击标签删除，右上角恢复默认。
+- **首/尾页与组合翻章**：阅读器底部左侧首/尾按钮（随阅读方向）及硬件映射动作；顶部悬浮箭头/音量键在章末无章节时会切换到收藏夹相邻本。
+- **当前页设为封面**：阅读器顶部更多菜单 →“当前页设为封面”。
+- **收藏视图切换**：收藏页顶部视图切换按钮。
+- **手柄/DPAD 焦点**：非阅读器界面直接使用方向键移动焦点、确认/返回键操作。
 
-### 首次启动与升级提示
+上游通用功能说明：
 
-应用仅在新安装且本机没有应用数据时展示一次引导：先阅读可切换语言的协议，再设置界面语言、查看基础权限说明，最后选择导入备份或配置 WebDAV；可选设置可跳过。已有数据的用户升级后仅显示一次本版协议更新提示，不重新进入新用户引导。
-
-本机保存已确认的协议版本、确认时间和阅读语言。普通应用升级不重复提示；协议发生实质变更时会展示变更摘要及新版全文，并请用户重新确认。导入备份或 WebDAV 恢复不会代替本机确认。未确认或拒绝不会删除已有数据；开启应用锁时先解锁再阅读协议。维护者修订实质条款时须同步更新协议版本、日期、变更摘要及全部语言正文。
-
-系统权限、WebDAV、翻译及其他依法需要单独同意的数据处理分别选择或授权，确认协议不替代这些授权。
-
-电脑端第三步展示“功能与访问说明”，不会提供无实际作用的授权按钮：说明网络及系统限制、应用内任务进度，以及导入导出时的文件选择；访问受保护目录时仍可能需要系统确认。Android / HarmonyOS 保留实际支持的通知授权入口。
-
-### 更新日志
-
-在 **设置 → 关于与帮助 → 版本与更新 → 更新日志** 中，可离线查看当前版本和以往正式版的更新内容。检查到新版本时，更新弹窗会显示该版本的变化。网页版 **[更新日志](CHANGELOG.md)** 在每次正式版发布后自动更新。
-
-### 迁移提示
-
-从 [venera-app/venera](https://github.com/venera-app/venera) 迁移时，请为 WebDAV 同步指定独立目录，不要与原项目共用。迁移前建议备份旧数据。
-
-## 反馈与贡献
-
-应用问题与功能建议请提交至 [Issues](https://github.com/Kyosee/VeneraX/issues)。报告问题时，请附上应用版本、系统与设备信息，以及复现步骤。
-
-代码改进可通过 [Pull requests](https://github.com/Kyosee/VeneraX/pulls) 提交。
+- [上游使用说明](doc/guide.zh.md)
+- [翻译模型来源与许可](doc/model-notices.zh.md)
 
 ## 构建
 
-<details>
-<summary><b>本地构建</b></summary>
+完整构建环境、工具版本（Flutter 3.44.3、JDK、Android SDK/NDK、Python、Rust 1.95 及 targets、Gradle）与 PowerShell 安装命令见 **[`doc/fork/BUILD_ENV.md`](doc/fork/BUILD_ENV.md)**。
 
-1. 安装 [Flutter](https://flutter.dev/docs/get-started/install)
-2. 克隆仓库，执行 `flutter pub get`
-3. 按平台构建：
+简要步骤（Android）：
 
 ```bash
-flutter build apk        # Android
-flutter build windows    # Windows
-flutter build linux      # Linux
-flutter build macos      # macOS
+flutter pub get
+flutter analyze
+flutter build apk --release
 ```
 
-Android 需要先准备签名密钥，见下一节的「Android 签名」。
+- 必需签名配置：将 `android/key.properties.example` 复制为 `android/key.properties`，并放入自己的 release keystore（不要提交到 Git）。
+- 产物位于 `build/app/outputs/apk/release/VeneraX-<version>-<abi>.apk`。
+- 本 fork 的 GitHub Actions 沿用上游多平台发布流程，尚未针对 fork 适配（签名连续性校验、全平台资产要求等），目前发布 APK 采用本地构建 + GitHub Releases 手动上传；CI 改造与上游同步说明见 [`doc/fork/UPSTREAM_SYNC.md`](doc/fork/UPSTREAM_SYNC.md)。
 
-Linux AppImage 在对应架构的 Ubuntu 22.04 上构建。除 Flutter Linux 编译依赖外，需安装 `webkit2gtk-4.1 libayatana-appindicator3-dev librsvg2-dev libglib2.0-bin glib-networking`。执行 `flutter build linux --release` 后运行 `python3 linux/appimage/build.py x64`（ARM64 用 `arm64`），产物位于 `build/linux/<架构>/release/appimage/`。打包脚本会下载 linuxdeploy 和 GTK 插件，需要联网。
+## 反馈与贡献
 
-</details>
+- 本 fork 的问题与功能建议请提交至本仓库 [Issues](https://github.com/aogua318/VeneraX-Auto/issues)（请使用提供的 Issue 模板，勿包含账号、Cookie、Token、密钥或站点隐私信息）。
+- 代码改进请向本仓库提交 [Pull requests](https://github.com/aogua318/VeneraX-Auto/pulls)。
+- 仅涉及上游原生功能的问题，可先查阅/反馈至[上游 VeneraX](https://github.com/Kyosee/VeneraX/issues)；本仓库只维护 fork 相关改动与 Android 发布包。
 
-<details>
-<summary><b>在自己的 GitHub 上构建</b></summary>
+## 许可
 
-fork 本仓库后可以直接用 GitHub Actions 出安装包，不必配置本地环境。
+本项目基于 VeneraX / Venera 修改而来，遵循 **GNU General Public License v3.0**；版权、许可及无担保声明见 [LICENSE](LICENSE)。分发修改版本时请遵守 GPLv3 并保留原项目归属与免责声明。
 
-**1. 启用 Actions**
+## 用户协议与免责声明
 
-fork 出来的仓库默认停用工作流，进 Actions 页点一下按钮启用。
+> 以下内容沿用上游 VeneraX 的用户协议与免责声明（与应用内协议一致）。本 fork 非官方版本，仅在其上增加本地功能并禁用应用内更新检查。
 
-**2. 构建单个平台**
-
-Actions → **Build ALL** → Run workflow → 在 platform 里选 `windows` / `linux` / `macos` / `ios` / `android`，跑完在这次 run 的 Artifacts 里下载。
-
-Linux 同时生成 deb、Arch 包及 AppImage；AppImage 分别在 `appimage_build`（x86_64）和 `appimage_arm64_build`（ARM64）中，版本标签构建会自动附加到 Release。
-
-CI 还会在未安装 GTK／WebKit 的 Ubuntu 22.04 容器中启动两个 AppImage，通过真实网页登录验证页面脚本及原生回调；截图和日志保存在 `appimage_smoke_x64`、`appimage_smoke_arm64`。仅重测已有安装包时，选择 `linux`，在 `appimage_run_id` 填入原构建运行 ID；留空则正常构建并验证。
-
-Windows、Linux、macOS、iOS 不需要任何配置就能构建，但产物没有签名：
-
-- iOS 是未签名 ipa，需要自行签名后侧载。
-- macOS 是未签名、未公证的 dmg，首次打开要右键 → 打开。
-
-**3. Android 签名**
-
-Android 必须自己准备签名密钥，否则构建会直接失败。生成密钥：
-
-```bash
-keytool -genkey -v -keystore venera.jks -keyalg RSA -keysize 2048 -validity 10000 -alias venera
-base64 -w0 venera.jks    # macOS 用 base64 -i venera.jks
-```
-
-在仓库 Settings → Secrets and variables → Actions 添加 4 个 secret：
-
-| 名称 | 内容 |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | 上一步 base64 的输出 |
-| `ANDROID_KEYSTORE_PASSWORD` | keystore 密码 |
-| `ANDROID_KEY_ALIAS` | 别名，上例为 `venera` |
-| `ANDROID_KEY_PASSWORD` | key 密码 |
-
-本地构建则把同样的信息写进 `android/key.properties`（该文件不会被提交）：
-
-```properties
-storeFile=/绝对路径/venera.jks
-storePassword=你的 keystore 密码
-keyAlias=venera
-keyPassword=你的 key 密码
-```
-
-**注意：** 自己签名的 APK 与本仓库发布版签名不同，无法覆盖安装，需要先卸载。卸载会清除应用数据，请先在应用内导出备份。
-
-**4. 改掉检查更新指向的仓库**
-
-如果要把构建产物分发出去，必须先改 [`lib/pages/settings/about.dart`](lib/pages/settings/about.dart) 开头的两个常量：
-
-```dart
-const kUpdateRepoOwner = 'Kyosee';
-const kUpdateRepoName = 'VeneraX';
-```
-
-改成自己的用户名和仓库名。检查更新、下载更新包、获取新版本说明，以及关于页的仓库和发布页链接都由这两个常量决定。离线更新日志使用随应用打包的[版本说明](release-notes/README.md)。
-
-不改会有两个后果：应用启动时（「启动时检查更新」默认开启）会去查本仓库的最新版本，自己发的版本永远不会被检测到；Windows 上用户点「立即更新」会直接把本仓库的产物覆盖安装上去，等于把自己的版本换成了本仓库的版本。
-
-**5. 打 tag 自动发布（可选）**
-
-推送 `v*` tag 会触发全平台构建并创建 Release，fork 后需要先处理三处：
-
-- `release-notes/<tag>.en.md` 和 `release-notes/<tag>.zh-CN.md` 必须存在且非空。
-- tag 必须等于 `v` 加 `pubspec.yaml` 里的版本号（不含 `+` 之后的部分）。
-- Android 构建里的 `Verify Android signature continuity` 会比对上一个 Release 的 APK 签名。fork 仓库没有历史 Release，这一步必然失败，而 Release 依赖全部平台构建成功，一个失败就不会产出任何文件——首次发布前请删掉这一步。
-
-另外，两个 `Update_AltStore_*` 任务会把 AltStore 清单自动提交回 master，不需要可以删除；私有仓库可能拿不到 `ubuntu-22.04-arm` runner 而一直排队，可删除 `Build_Linux_ARM64`。
-
-</details>
-
-## VeneraX 用户协议与免责声明
+### VeneraX 用户协议与免责声明
 
 协议版本：1 · 更新日期：2026-11-10
 
@@ -308,18 +177,10 @@ const kUpdateRepoName = 'VeneraX';
 
 </details>
 
-## Star History
-
-<a href="https://www.star-history.com/?type=date&repos=Kyosee%2FVeneraX">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&theme=dark&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Kyosee/VeneraX&type=date&legend=top-left&sealed_token=t_CyvEveWN9HuG5CZb1KoUGGLxlcTA0a5341bBCAAV63Hh34aiVyEOvU9gpq1q9Wvcw48bzlVHPdlWQ5s-tz-bn9iq8_TBG0oU-Zk7CFAb_Pf7SqzE9J0eEazga6bCemssv2kIYq-9xlbymcG6S000iehp3Zs_TRV73aoOaEMv7pZP-qrRwaP6a7vuB1" />
- </picture>
-</a>
 
 ## 致谢
 
+- [VeneraX](https://github.com/Kyosee/VeneraX)：本项目的上游修改基础，感谢其维护者与贡献者。
 - [Venera](https://github.com/venera-app/venera)：VeneraX 的上游项目，感谢其开发者与贡献者。
 - [EhTagTranslation](https://github.com/EhTagTranslation/Database)：漫画标签中文翻译数据。
-- 感谢为 VeneraX 提交 Issue、参与测试及贡献代码的用户。
+- 感谢所有向上游及本 fork 提交 Issue、参与测试和贡献代码的用户。

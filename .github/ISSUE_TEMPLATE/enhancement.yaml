@@ -1,22 +1,22 @@
 name: 功能建议 / Feature request
 description: 希望新增能力，或让现有操作更顺手。 / Suggest a capability or a simpler workflow.
 title: "[Enhancement]: "
-labels: ["enhancement🚀"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        **你希望哪一步更好用？** 标题直接写想要的改进，例如“记住阅读统计上次选择的时间范围”。一条建议聚焦一件事，先[搜索已有建议](https://github.com/Kyosee/VeneraX/issues?q=is%3Aissue)。
+        **你希望哪一步更好用？** 标题直接写想要的改进，例如“记住阅读统计上次选择的时间范围”。一条建议聚焦一件事，先[搜索已有建议](https://github.com/aogua318/VeneraX-Auto/issues?q=is%3Aissue)。
         **What would make your task easier?** Name the improvement in the title, focus on one request and search existing suggestions first.
 
-        已有功能报错、失效或卡顿，请改用[故障反馈](https://github.com/Kyosee/VeneraX/issues/new?template=bug.yaml)。
+        已有功能报错、失效或卡顿，请改用[故障反馈](https://github.com/aogua318/VeneraX-Auto/issues/new?template=bug.yaml)。
         For errors, broken behavior or slow performance, use the bug report form.
 
         <details>
         <summary>提交范围与隐私 / Scope and privacy</summary>
 
-        这里只讨论 VeneraX 应用本体的能力，不受理配置文件、源站或源脚本的需求；应用没有内置漫画源。
-        Suggestions should concern the VeneraX app, not configuration files, websites or source scripts; no comic sources are bundled.
+        这里只讨论 VeneraX Auto 应用本体的能力，不受理配置文件、源站或源脚本的需求；应用没有内置漫画源。
+        Suggestions should concern the VeneraX Auto app, not configuration files, websites or source scripts; no comic sources are bundled.
 
         Issue 与附件公开。请移除站点名称及地址、解析代码、账号、Cookie、Token 和密钥。不要发布其他项目、其他版本或扩展仓库的地址，此类内容会被移除。
         Reports and attachments are public. Remove site names, addresses, parsing code, accounts, cookies, tokens and keys. Links to other projects, versions or extension repositories will be removed.
