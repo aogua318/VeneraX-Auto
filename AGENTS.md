@@ -3,6 +3,7 @@
 本文件是 AI 与开发者进入本仓库的入口；所有改动必须遵守。更细的规则见 `doc/fork/`：
 
 - 需求与已确认决策：`doc/fork/REQUIREMENTS.md`
+- 构建环境与必需工具（安装/验证命令）：`doc/fork/BUILD_ENV.md`
 - 上游 Hook 与设置键清单：`doc/fork/HOOKS.md`
 - 变更记录：`doc/fork/CHANGELOG.md`
 - 上游同步手册：`doc/fork/UPSTREAM_SYNC.md`
@@ -25,12 +26,20 @@
 
 ## 环境与基线
 
+> 完整工具清单、版本要求与 PowerShell 安装/验证命令见 **`doc/fork/BUILD_ENV.md`**，修改/构建前先读。
+
 - 必须使用 **Flutter 3.44.3**（本机：`D:/demoapp/flutter-3.44.3/bin/flutter`；其他设备自行安装同版本，不要把本机绝对路径写进仓库文档或脚本）。
 - 项目路径尽量保持纯 ASCII、无空格；避免 Flutter AOT 在非 ASCII 路径下报 `app.dill` 读取失败。
-- Java：CI 使用 Java 17；本机可用 17/21。Android NDK：`28.0.13004108`。
+- **必需构建工具总览**：
+  - Git；Flutter 3.44.3（Dart 3.12.2）；
+  - JDK 17（CI）或 21（本机已验证）；
+  - Android SDK：`platforms;android-36`、`build-tools;36.0.0`、`platform-tools`（adb）、NDK `28.0.13004108`；
+  - Python 3.x（`python` 需在 PATH，用于 `native/ocr/build.py`）；
+  - Rust **1.95** + targets：`aarch64-linux-android`、`armv7-linux-androideabi`、`x86_64-linux-android`、`aarch64-apple-darwin`、`x86_64-apple-darwin`（由 `rust-toolchain.toml` 固定；OCR 与 rhttp 编译需要）；
+  - Gradle 8.13（wrapper 首次构建自动下载，需要网络）；Node.js 22 仅 CI/脚本可选，本地 APK 构建不需要。
 - 基线状态（3.0.6 原样）：`flutter pub get` 成功；`flutter analyze` 为 0 error / 0 warning / 216 条既有 info（多来自本地 `packages/` 与上游代码）。新代码不允许引入 error/warning，尽量不新增 info。
 - 国内镜像环境（`PUB_HOSTED_URL=https://pub.flutter-io.cn` 等）偶尔会导致首次 `flutter pub get` 下载失败，重试即可。
-- **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及 5 个 targets，本机尚未安装；因此完整 APK 构建（会运行 OCR 的 `rustc` 预构建任务）会触发 rustup 下载，需待用户安装后再构建。纯 Dart 静态分析与测试不受影响。
+- **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及上述 5 个 targets，本机尚未安装（仅有 stable / 1.85.1）；因此完整 APK 构建（会运行 OCR 的 `rustc` 预构建任务）会触发 rustup 下载，需待用户按 `doc/fork/BUILD_ENV.md` 安装后再构建。纯 Dart 静态分析与测试不受影响。
 - 迁移或移动目录后需清理 `.dart_tool/`、`build/`、`android/.gradle/`、`android/app/.cxx/` 后重新 `flutter pub get`。
 - 常用命令：
   ```bash

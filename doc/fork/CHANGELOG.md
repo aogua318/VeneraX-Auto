@@ -16,6 +16,7 @@
 - 禁用应用内更新：新增 `lib/fork/fork_config.dart`（`ForkConfig.appUpdateCheckEnabled = false`）；启动检查、关于页入口/开关、设置搜索条目、`checkUpdateUi` 均为空操作/隐藏。
 - 验证：`flutter analyze` 仍为 0 error / 0 warning / 216 既有 info；`flutter test --no-pub test/settings_navigation_test.dart` 47 项全部通过。
 - 待办：本机缺少 `rust-toolchain.toml` 要求的 Rust 1.95 及 Android targets，完整 APK 构建会触发 rustup 下载，按用户要求暂未构建（待用户安装工具链后验证）。
+- 文档：新增 `doc/fork/BUILD_ENV.md`（完整构建工具清单、PowerShell 安装/验证命令、产物与校验方式、常见问题），`AGENTS.md` 环境章节同步引用并补充必需工具总览（Flutter 3.44.3、JDK 17/21、Android SDK platform 36/build-tools 36.0.0/NDK 28.0.13004108/platform-tools、Python 3、Rust 1.95+5 targets、Gradle 8.13）。
 
 ### 待实现功能
 - [ ] 平滑自动滚动（毫秒/屏、触摸暂停恢复、章末停止/续滚、屏幕常亮）
