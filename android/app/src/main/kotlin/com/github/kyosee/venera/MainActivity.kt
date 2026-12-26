@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.os.PowerManager
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.util.Log
 import android.view.KeyEvent
@@ -26,7 +27,6 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import dev.flutter.packages.file_selector_android.FileUtils
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -746,6 +746,22 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    // FORK-HOOK: H-ANDROID-UTILS — file_selector_android made FileUtils internal;
+    // resolve primary external-storage document URIs locally, keeping the same
+    // fallback to copying the file into the cache directory.
+    private fun resolveDocumentPath(uri: Uri): String {
+        if (uri.authority != "com.android.externalstorage.documents") {
+            throw UnsupportedOperationException("Unsupported authority: ${uri.authority}")
+        }
+        val parts = DocumentsContract.getDocumentId(uri)
+            .split(":")
+            .dropLastWhile { it.isEmpty() }
+        if (parts.size < 2 || parts[0] != "primary") {
+            throw UnsupportedOperationException("Unsupported document uri")
+        }
+        return "${Environment.getExternalStorageDirectory().path}/${parts[1]}"
+    }
+
     private fun openFile(result: MethodChannel.Result, mimeType: String, comic: Boolean) {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
         intent.addCategory(Intent.CATEGORY_OPENABLE)
@@ -777,7 +793,7 @@ class MainActivity : FlutterFragmentActivity() {
             }
             if(hasStoragePermission()) {
                 try {
-                    val filePath = FileUtils.getPathFromUri(this, uri)
+                    val filePath = resolveDocumentPath(uri)
                     result.success(filePath)
                     return@startContractForResult
                 }

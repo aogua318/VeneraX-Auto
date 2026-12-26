@@ -36,6 +36,7 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 已实现 |
 | H-COVER-ACTION | `lib/pages/reader/gesture.dart` / `scaffold.dart` / `reader_image.dart` | 当前页图片 provider 解析与设封面复用；修复 `file://` 原始图路径读取 | 已实现 |
 | H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 已实现 |
+| H-ANDROID-UTILS | `android/app/src/main/kotlin/.../MainActivity.kt` `resolveDocumentPath` | 替代已变为 internal 的 `file_selector_android.FileUtils.getPathFromUri`，保持主存储 URI 路径解析与缓存复制回退 | 已实现 |
 | H-ANDROID-IDENTITY | `android/app/build.gradle` `defaultConfig.applicationId`；`AndroidManifest.xml` `application.android:label`；`res/values/strings.xml` `app_name` | `io.github.kyosee.venera.auto` / `VeneraX Auto` | 已实现 |
 | H-ANDROID-ICON | `MainActivity.kt` `applyLauncherIcon` | 改包名后 alias `ComponentName` 改用 manifest namespace 包名 | 已实现 |
 | H-UPDATE-DISABLE | `lib/fork/fork_config.dart`；`lib/init.dart` `_checkAppUpdates`；`lib/pages/settings/about.dart` `build` + `checkUpdateUi`；`settings_page.dart` import；`settings_search.dart` 两条目 `visible` | 禁用应用内更新检查与入口，关于页标题使用 `ForkConfig.appName` | 已实现 |

@@ -1,4 +1,4 @@
-package com.github.kyosee.venera
+package io.github.kyosee.venera
 
 import android.view.InputDevice
 import android.view.KeyEvent
@@ -29,10 +29,9 @@ class HardwareKeys : EventChannel.StreamHandler {
         }
         val source = classify(event) ?: return false
         when (event.action) {
-            KeyEvent.ACTION_DOWN, KeyEvent.ACTION_MULTIPLE -> {
-                val repeat =
-                    event.action == KeyEvent.ACTION_MULTIPLE || event.repeatCount > 0
-                val payload = if (repeat) "$source:$keyCode:repeat" else "$source:$keyCode"
+            KeyEvent.ACTION_DOWN -> {
+                val payload =
+                    if (event.repeatCount > 0) "$source:$keyCode:repeat" else "$source:$keyCode"
                 for (sink in sinks.toList()) {
                     sink.success(payload)
                 }
