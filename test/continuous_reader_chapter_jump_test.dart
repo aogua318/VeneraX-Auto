@@ -317,6 +317,11 @@ void main() {
         expect(history.ep, 1, reason: mode);
         expect(history.maxPage, 2, reason: mode);
 
+        // Chapter switches share a 300 ms re-entry lock.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
+
         // Combined last-page/next-chapter button: first reaches the last page
         // of chapter 1, then turns to chapter 2.
         final lastPageButton = find.byIcon(

@@ -29,6 +29,8 @@ import 'package:venera/fork/next_page_behavior.dart';
 // FORK-HOOK: H-READER-KEY — peripheral key mapping and Android key stream.
 import 'package:venera/fork/hardware_keys.dart';
 import 'package:venera/fork/input_key_map.dart';
+// FORK-HOOK: H-READER-ACTIONS — neighboring favorite comic lookup.
+import 'package:venera/fork/favorite_neighbors.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/chapter_duplicates.dart';
 import 'package:venera/foundation/comic_cover_store.dart';
@@ -313,10 +315,14 @@ class _ReaderState extends State<Reader>
 
   var focusNode = FocusNode();
 
-  // FORK-HOOK: H-READER-INIT — Android gamepad/DPAD/media key stream.
+  // FORK-HOOK: H-READER-ACTIONS — Android gamepad/DPAD/media key stream.
   HardwareKeySubscription? _hardwareKeySub;
 
   final _lastInputActionAt = <InputAction, DateTime>{};
+
+  // FORK-HOOK: H-READER-ACTIONS — chapter/comic switch re-entry lock.
+  bool _switchingComic = false;
+  DateTime? _navigationLockedUntil;
 
   /// Lives here rather than in the gallery so the refresh interval keeps
   /// counting across chapters, which remount the gallery.
@@ -739,9 +745,9 @@ class _ReaderState extends State<Reader>
       case InputAction.prevPage:
         onUp();
       case InputAction.nextChapter:
-        toNextChapter();
+        toNextChapterOrComic();
       case InputAction.prevChapter:
-        toPrevChapter();
+        toPrevChapterOrComic();
       case InputAction.firstPageOrPrevChapter:
         toFirstPageOrPrevChapter();
       case InputAction.lastPageOrNextChapter:
@@ -784,9 +790,9 @@ class _ReaderState extends State<Reader>
       case ShortcutAction.prevPage:
         isRepeat ? toPrevPage() : onUp();
       case ShortcutAction.nextChapter:
-        toNextChapter();
+        toNextChapterOrComic();
       case ShortcutAction.prevChapter:
-        toPrevChapter();
+        toPrevChapterOrComic();
       case ShortcutAction.toggleReaderMenu:
         if (scaffold?.mounted == true) scaffold!.openOrClose();
       case ShortcutAction.toggleAutoPageTurning:
@@ -826,6 +832,212 @@ class _ReaderState extends State<Reader>
     );
     _scaffoldState?.update();
     update();
+  }
+
+  // FORK-HOOK: H-READER-ACTIONS — chapter turn falls back to the adjacent
+  // favorite comic only when no such chapter exists.
+  bool get _navigationLocked {
+    if (_switchingComic || isLoading) return true;
+    final until = _navigationLockedUntil;
+    return until != null && DateTime.now().isBefore(until);
+  }
+
+  void _lockNavigation() {
+    _navigationLockedUntil = DateTime.now().add(
+      const Duration(milliseconds: 300),
+    );
+  }
+
+  @override
+  bool toNextChapterOrComic() {
+    if (_navigationLocked) return false;
+    final target = _nextVisibleChapter(1);
+    if (target != null) {
+      final changed = toChapter(target);
+      if (changed) _lockNavigation();
+      return changed;
+    }
+    return _trySwitchAdjacentComic(next: true);
+  }
+
+  @override
+  bool toPrevChapterOrComic({bool toLastPage = false}) {
+    if (_navigationLocked) return false;
+    final target = _nextVisibleChapter(-1);
+    if (target != null) {
+      final changed = toChapter(target, toLastPage: toLastPage);
+      if (changed) _lockNavigation();
+      return changed;
+    }
+    return _trySwitchAdjacentComic(next: false);
+  }
+
+  bool _trySwitchAdjacentComic({required bool next}) {
+    if (_switchingComic || isLoading) return false;
+    final favorites = LocalFavoritesManager();
+    final result = findAdjacentFavoriteComic(
+      folderNames: favorites.folderNames,
+      comicsInFolder: favorites.getFolderComics,
+      comicId: cid,
+      comicType: type,
+      next: next,
+    );
+    switch (result.status) {
+      case AdjacentFavoriteStatus.notInFavorites:
+        _showReaderMessage('Current comic is not in local favorites'.tl);
+        return false;
+      case AdjacentFavoriteStatus.atBoundary:
+        _showReaderMessage(
+          (next
+                  ? 'Already the last comic in favorites'
+                  : 'Already the first comic in favorites')
+              .tl,
+        );
+        return false;
+      case AdjacentFavoriteStatus.found:
+        break;
+    }
+    final target = result.target;
+    if (target == null) return false;
+    _switchingComic = true;
+    _lockNavigation();
+    unawaited(_openAdjacentComic(target));
+    return true;
+  }
+
+  void _showReaderMessage(String message) {
+    if (mounted) context.showMessage(message: message);
+  }
+
+  Future<void> _openAdjacentComic(FavoriteItem item) async {
+    var navigated = false;
+    try {
+      stopAutoPageTurning();
+      _showReaderMessage(
+        'Loading @title…'.tlParams({'title': item.name}),
+      );
+      final data = await _loadAdjacentComic(item);
+      if (data == null || !mounted) return;
+      navigated = true;
+      unawaited(
+        context.toReplacement(
+          () => Reader(
+            type: data.type,
+            cid: data.cid,
+            name: data.name,
+            chapters: data.chapters,
+            history: data.history,
+            initialChapter: data.initialChapter,
+            initialPage: data.initialPage,
+            author: data.author,
+            tags: data.tags,
+          ),
+        ),
+      );
+    } catch (e, s) {
+      Log.error('Reader', 'Failed to open neighboring comic: $e', s);
+      _showReaderMessage('Failed to load comic'.tl);
+    } finally {
+      if (!navigated && mounted) {
+        _switchingComic = false;
+        _navigationLockedUntil = null;
+      }
+    }
+  }
+
+  Future<_AdjacentComicData?> _loadAdjacentComic(FavoriteItem item) async {
+    if (item.type == ComicType.local) {
+      final local = LocalManager().find(item.id, ComicType.local);
+      if (local == null) {
+        _showReaderMessage('Failed to load comic'.tl);
+        return null;
+      }
+      final chapters = local.chapters;
+      if (chapters == null || chapters.ids.isEmpty) {
+        _showReaderMessage('No chapters available'.tl);
+        return null;
+      }
+      final history =
+          HistoryManager().find(local.id, ComicType.local) ??
+          History.fromModel(model: local, ep: 0, page: 0);
+      history.title = local.title;
+      history.subtitle = local.subtitle;
+      history.cover = local.cover;
+      return _adjacentComicData(
+        type: ComicType.local,
+        cid: local.id,
+        name: local.title,
+        chapters: chapters,
+        history: history,
+        author: local.subtitle,
+        tags: local.tags,
+      );
+    }
+    final source = item.type.comicSource;
+    if (source == null || source.loadComicInfo == null) {
+      _showReaderMessage('Comic source not found'.tl);
+      return null;
+    }
+    final Res<ComicDetails> res;
+    try {
+      res = await source.loadComicInfo!(item.id);
+    } catch (e, s) {
+      Log.error('Reader', 'Failed to load neighboring comic: $e', s);
+      _showReaderMessage('Failed to load comic'.tl);
+      return null;
+    }
+    if (res.error) {
+      _showReaderMessage(
+        userFacingErrorMessage(res.errorMessage ?? 'Failed to load comic'),
+      );
+      return null;
+    }
+    final details = res.data;
+    final chapters = details.chapters;
+    if (chapters == null || chapters.ids.isEmpty) {
+      _showReaderMessage('No chapters available'.tl);
+      return null;
+    }
+    final history =
+        HistoryManager().find(item.id, item.type) ??
+        History.fromModel(model: details, ep: 0, page: 0);
+    final author = details.findAuthor() ?? '';
+    history.title = details.title;
+    history.subtitle = author;
+    history.cover = details.cover;
+    return _adjacentComicData(
+      type: item.type,
+      cid: item.id,
+      name: details.title,
+      chapters: chapters,
+      history: history,
+      author: author,
+      tags: details.plainTags,
+    );
+  }
+
+  _AdjacentComicData _adjacentComicData({
+    required ComicType type,
+    required String cid,
+    required String name,
+    required ComicChapters chapters,
+    required History history,
+    required String author,
+    required List<String> tags,
+  }) {
+    final resolved = history.resolveChapter(chapters);
+    final started = resolved != null && resolved >= 1;
+    return _AdjacentComicData(
+      type: type,
+      cid: cid,
+      name: name,
+      chapters: chapters,
+      history: history,
+      initialChapter: started ? resolved : 1,
+      initialPage: started && history.page > 0 ? history.page : 1,
+      author: author,
+      tags: tags,
+    );
   }
 
   @override
@@ -1281,17 +1493,21 @@ abstract mixin class _VolumeListener {
 
   bool toPrevChapter({bool toLastPage = false});
 
+  bool toNextChapterOrComic();
+
+  bool toPrevChapterOrComic({bool toLastPage = false});
+
   VolumeListener? volumeListener;
 
   void onDown() {
     if (!toNextPage()) {
-      toNextChapter();
+      toNextChapterOrComic();
     }
   }
 
   void onUp() {
     if (!toPrevPage()) {
-      toPrevChapter(toLastPage: true);
+      toPrevChapterOrComic(toLastPage: true);
     }
   }
 
@@ -1534,13 +1750,17 @@ abstract mixin class _ReaderLocation {
     return target != null && toChapter(target, toLastPage: toLastPage);
   }
 
+  bool toNextChapterOrComic();
+
+  bool toPrevChapterOrComic({bool toLastPage = false});
+
   // FORK-HOOK: H-READER-ACTIONS — combined first/last page and chapter turns.
   /// Goes to the first page of this chapter, or to the previous chapter (or
   /// the previous favorite comic) when already on the first page.
   bool toFirstPageOrPrevChapter() {
     if (isLoading || isPageAnimating) return false;
     if (page > 1) return toPage(1);
-    return toPrevChapter();
+    return toPrevChapterOrComic();
   }
 
   /// Goes to the last page of this chapter, or to the next chapter (or the
@@ -1548,7 +1768,7 @@ abstract mixin class _ReaderLocation {
   bool toLastPageOrNextChapter() {
     if (isLoading || isPageAnimating) return false;
     if (page < maxPage) return toPage(maxPage);
-    return toNextChapter();
+    return toNextChapterOrComic();
   }
 
   bool toChapter(int c, {bool toLastPage = false}) {
@@ -1884,6 +2104,30 @@ class _ReaderImageTarget {
   final int chapter;
   final int maxPage;
   final String coverKey;
+}
+
+class _AdjacentComicData {
+  const _AdjacentComicData({
+    required this.type,
+    required this.cid,
+    required this.name,
+    required this.chapters,
+    required this.history,
+    required this.initialChapter,
+    required this.initialPage,
+    required this.author,
+    required this.tags,
+  });
+
+  final ComicType type;
+  final String cid;
+  final String name;
+  final ComicChapters chapters;
+  final History history;
+  final int initialChapter;
+  final int initialPage;
+  final String author;
+  final List<String> tags;
 }
 
 abstract interface class _ImageViewController {

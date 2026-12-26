@@ -286,15 +286,16 @@ class _ReaderGestureDetectorState
       return;
     }
     if (context.reader.mode.key.startsWith('gallery')) {
+      // FORK-HOOK: H-GESTURE-NAV — wheel chapter turns fall back to comics.
       if (forward) {
         if (!context.reader.toNextPage() &&
             !context.reader.isLastChapterOfGroup) {
-          context.reader.toNextChapter();
+          context.reader.toNextChapterOrComic();
         }
       } else {
         if (!context.reader.toPrevPage() &&
             !context.reader.isFirstChapterOfGroup) {
-          context.reader.toPrevChapter(toLastPage: true);
+          context.reader.toPrevChapterOrComic(toLastPage: true);
         }
       }
     }
@@ -410,13 +411,14 @@ class _ReaderGestureDetectorState
     }
     // Past either end of a chapter, like a swipe: into the neighbouring
     // chapter, at its last page (its comments, when shown) going back.
+    // FORK-HOOK: H-GESTURE-NAV — at the book's last chapter switch comics.
     bool backward() =>
         reader.toPrevPage() ||
         (!reader.isFirstChapterOfGroup &&
-            reader.toPrevChapter(toLastPage: true));
+            reader.toPrevChapterOrComic(toLastPage: true));
     bool forward() =>
         reader.toNextPage() ||
-        (!reader.isLastChapterOfGroup && reader.toNextChapter());
+        (!reader.isLastChapterOfGroup && reader.toNextChapterOrComic());
     var prev = backward;
     var next = forward;
     final customZones = appdata.settings.getReaderSetting(

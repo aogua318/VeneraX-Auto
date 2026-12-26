@@ -1765,10 +1765,12 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
             elevation: 2,
             child: InkWell(
               onTap: () {
+                // FORK-HOOK: H-SCAFFOLD-FLOAT — chapter arrows fall back to
+                // the adjacent favorite comic at the book's ends.
                 if (showFloatingButtonValue == 1) {
-                  context.reader.toNextChapter();
+                  context.reader.toNextChapterOrComic();
                 } else if (showFloatingButtonValue == -1) {
-                  context.reader.toPrevChapter();
+                  context.reader.toPrevChapterOrComic();
                 }
                 setFloatingButton(0);
               },

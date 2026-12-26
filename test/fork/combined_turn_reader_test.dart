@@ -238,6 +238,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(reader.chapter, 1);
         expect(reader.page, 1);
+        // Chapter switches share a 300 ms re-entry lock.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
         expect(reader.toLastPageOrNextChapter(), isTrue);
         await tester.pumpAndSettle();
         expect(reader.chapter, 1);
@@ -276,6 +280,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(reader.chapter, 2);
         expect(reader.page, 1);
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
         await tester.tap(find.byIcon(Icons.last_page));
         await tester.pumpAndSettle();
         expect(reader.chapter, 1);

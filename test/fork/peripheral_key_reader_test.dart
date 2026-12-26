@@ -245,7 +245,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(reader.page, 2);
 
-        // A repeat event is handled like a press.
+        // A repeat event is handled like a press once its repeat gap passes.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 60)),
+        );
         reader.onKeyEvent(repeat(LogicalKeyboardKey.gameButtonRight1));
         await tester.pumpAndSettle();
         expect(reader.page, 3);
@@ -259,6 +262,10 @@ void main() {
         expect(reader.chapter, 2);
         expect(reader.page, 1);
 
+        // Chapter switches share a 300 ms re-entry lock.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
         reader.onKeyEvent(down(LogicalKeyboardKey.gameButtonLeft2));
         await tester.pumpAndSettle();
         expect(reader.chapter, 1);

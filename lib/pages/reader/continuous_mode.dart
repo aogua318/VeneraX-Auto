@@ -974,9 +974,11 @@ class _ContinuousModeState extends State<_ContinuousMode>
     if (seamlessChapterReading) {
       final last = _entries.lastOrNull;
       if (last == null || !last.hasNext) {
-        reader.stopAutoPageTurning(
-          message: "Reached the end. Auto page turning stopped".tl,
-        );
+        // FORK-HOOK: H-CONT-AUTOSCROLL — no next chapter: try the next
+        // favorite comic (unloaded/loading/failed chapters never get here).
+        if (!reader.toNextChapterOrComic()) {
+          reader.stopAutoPageTurning();
+        }
       } else if (last.error != null) {
         reader.stopAutoPageTurning(message: "Auto page turning stopped".tl);
       } else {
@@ -1010,10 +1012,10 @@ class _ContinuousModeState extends State<_ContinuousMode>
       return;
     }
     context.readerScaffold.setFloatingButton(0);
-    if (!reader.toNextChapter()) {
-      reader.stopAutoPageTurning(
-        message: "Reached the end. Auto page turning stopped".tl,
-      );
+    // FORK-HOOK: H-CONT-AUTOSCROLL — continue into the next chapter or, at
+    // the book's end, into the next favorite comic.
+    if (!reader.toNextChapterOrComic()) {
+      reader.stopAutoPageTurning();
     }
   }
 
@@ -1499,10 +1501,10 @@ class _ContinuousModeState extends State<_ContinuousMode>
         if (!seamlessChapterReading && fingers == 0) {
           if (jumpToPrevChapter) {
             context.readerScaffold.setFloatingButton(0);
-            reader.toPrevChapter(toLastPage: true);
+            reader.toPrevChapterOrComic(toLastPage: true);
           } else if (jumpToNextChapter) {
             context.readerScaffold.setFloatingButton(0);
-            reader.toNextChapter();
+            reader.toNextChapterOrComic();
           }
         }
       },

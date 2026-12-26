@@ -653,13 +653,15 @@ class _GalleryModeState extends State<_GalleryMode>
           );
         },
         onPageChanged: (i) {
+          // FORK-HOOK: H-GESTURE-NAV — swipe past the book end switches comics.
           if (i == 0) {
             if (reader.isFirstChapterOfGroup ||
-                !reader.toPrevChapter(toLastPage: true)) {
+                !reader.toPrevChapterOrComic(toLastPage: true)) {
               controller.jumpToPage(1);
             }
           } else if (i == totalPages + 1) {
-            if (reader.isLastChapterOfGroup || !reader.toNextChapter()) {
+            if (reader.isLastChapterOfGroup ||
+                !reader.toNextChapterOrComic()) {
               controller.jumpToPage(totalPages);
             }
           } else {

@@ -2376,7 +2376,13 @@
     "Last page or next chapter": "尾页 / 下一章",
     "Toggle auto scroll": "开关自动滚动",
     "Speed up auto scroll": "加快自动滚动",
-    "Slow down auto scroll": "减慢自动滚动"
+    "Slow down auto scroll": "减慢自动滚动",
+    "Current comic is not in local favorites": "当前漫画不在本地收藏夹",
+    "Already the last comic in favorites": "已是收藏夹中的最后一本",
+    "Already the first comic in favorites": "已是收藏夹中的第一本",
+    "Loading @title…": "正在加载 @title…",
+    "Failed to load comic": "加载漫画失败",
+    "No chapters available": "没有可用章节"
   },
   "zh_TW": {
     "Portable mode": "可攜模式",
@@ -4755,6 +4761,12 @@
     "Last page or next chapter": "尾頁 / 下一章",
     "Toggle auto scroll": "開關自動滾動",
     "Speed up auto scroll": "加快自動滾動",
-    "Slow down auto scroll": "減慢自動滾動"
+    "Slow down auto scroll": "減慢自動滾動",
+    "Current comic is not in local favorites": "目前漫畫不在本地收藏夾",
+    "Already the last comic in favorites": "已是收藏夾中的最後一本",
+    "Already the first comic in favorites": "已是收藏夾中的第一本",
+    "Loading @title…": "正在載入 @title…",
+    "Failed to load comic": "載入漫畫失敗",
+    "No chapters available": "沒有可用章節"
   }
 }
