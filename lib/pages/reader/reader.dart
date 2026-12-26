@@ -1410,6 +1410,23 @@ abstract mixin class _ReaderLocation {
     return target != null && toChapter(target, toLastPage: toLastPage);
   }
 
+  // FORK-HOOK: H-READER-ACTIONS — combined first/last page and chapter turns.
+  /// Goes to the first page of this chapter, or to the previous chapter (or
+  /// the previous favorite comic) when already on the first page.
+  bool toFirstPageOrPrevChapter() {
+    if (isLoading || isPageAnimating) return false;
+    if (page > 1) return toPage(1);
+    return toPrevChapter();
+  }
+
+  /// Goes to the last page of this chapter, or to the next chapter (or the
+  /// next favorite comic) when already on the last page.
+  bool toLastPageOrNextChapter() {
+    if (isLoading || isPageAnimating) return false;
+    if (page < maxPage) return toPage(maxPage);
+    return toNextChapter();
+  }
+
   bool toChapter(int c, {bool toLastPage = false}) {
     if (_validateChapter(c) && !isLoading) {
       _turnedBack = toLastPage;

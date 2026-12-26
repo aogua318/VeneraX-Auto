@@ -317,9 +317,16 @@ void main() {
         expect(history.ep, 1, reason: mode);
         expect(history.maxPage, 2, reason: mode);
 
-        await tester.tap(
-          find.byIcon(scaffold.isReversed ? Icons.first_page : Icons.last_page),
+        // Combined last-page/next-chapter button: first reaches the last page
+        // of chapter 1, then turns to chapter 2.
+        final lastPageButton = find.byIcon(
+          scaffold.isReversed ? Icons.first_page : Icons.last_page,
         );
+        await tester.tap(lastPageButton);
+        await tester.pumpAndSettle();
+        expect(reader.chapter, 1, reason: mode);
+        expect(reader.page, 2, reason: mode);
+        await tester.tap(lastPageButton);
         await tester.pumpAndSettle();
         expect(find.text('Chapter 2'), findsOneWidget, reason: mode);
         expect(await centerPixel(tester), _colors[1], reason: mode);

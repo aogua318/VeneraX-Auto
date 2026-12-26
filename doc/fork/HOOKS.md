@@ -20,14 +20,14 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-APP-SETTINGS | `lib/foundation/appdata.dart` `Settings._data` | 新增设置项默认值 | 已实现（自动滚动；其余功能实施时追加） |
 | H-READER-INIT | `lib/pages/reader/reader.dart` `_ReaderState.initState/dispose` | 注册 Android 硬件按键监听、释放 | 计划 |
 | H-READER-KEY | `lib/pages/reader/reader.dart` `onKeyEvent` | 自定义 `inputKeyMap` 优先匹配（含 KeyRepeat） | 计划 |
-| H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 计划 |
+| H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 进行中（组合翻章；切本随第 6 项、其余随第 2/5 项） |
 | H-READER-VOLUME | `lib/pages/reader/reader.dart` `_VolumeListener` | 音量键接到 `toNextChapterOrComic` / `toPrevChapterOrComic` | 计划 |
 | H-READER-AUTOTURN | `lib/pages/reader/reader.dart` `_AutoPageTurner` | 自动滚动/自动翻页章末与屏幕常亮联动 | 计划 |
 | H-CONT-TURN | `lib/pages/reader/continuous_mode.dart` `turnPage` | 固定距离滚动分支 | 已实现 |
 | H-CONT-AUTOSCROLL | `lib/pages/reader/continuous_mode.dart` 自动滚动区 | 毫秒/屏速度、触摸暂停/恢复、章末停止/续滚、无下章切本 | 已实现（无下章切本随第 6 项接入） |
 | H-CONT-KEY | `lib/pages/reader/continuous_mode.dart` `handleKeyEvent` | 方向键复用统一翻页逻辑 | 已实现 |
 | H-CONT-EDGE | `lib/pages/reader/continuous_mode.dart` 边缘翻章/悬浮按钮 | 接入切本回退 | 计划 |
-| H-SCAFFOLD-BOTTOM | `lib/pages/reader/scaffold.dart` 底部首/尾页按钮 | 改为 `toFirstPageOrPrevChapter` / `toLastPageOrNextChapter` | 计划 |
+| H-SCAFFOLD-BOTTOM | `lib/pages/reader/scaffold.dart` 底部首/尾页按钮 | 改为 `toFirstPageOrPrevChapter` / `toLastPageOrNextChapter` | 已实现 |
 | H-SCAFFOLD-FLOAT | `lib/pages/reader/scaffold.dart` 悬浮章节箭头 | 切章/切本统一入口 | 计划 |
 | H-SCAFFOLD-MORE | `lib/pages/reader/scaffold.dart` `buildMoreMenuEntries` | “当前页设为封面”菜单项 | 计划 |
 | H-SCAFFOLD-AUTOBAR | `lib/pages/reader/scaffold.dart` `buildAutoTurnBar` | 滚屏速度显示/调速改为毫秒/屏 | 已实现 |

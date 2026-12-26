@@ -1134,26 +1134,29 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
       ),
     ];
 
-    void turnChapter(bool forward) {
-      final reader = context.reader;
-      final target = reader.visibleChapterFrom(
-        reader.chapter,
-        forward ? 1 : -1,
-      );
-      if (target != null) {
-        reader.toChapter(target);
-      } else {
-        reader.toPage(forward ? reader.maxPage : 1);
-      }
-    }
-
+    // FORK-HOOK: H-SCAFFOLD-BOTTOM — combined first/last page and chapter
+    // buttons; reversed (RTL) modes swap the two actions.
     final prevChapterButton = IconButton.filledTonal(
-      onPressed: () => turnChapter(isReversed),
+      onPressed: () {
+        final reader = context.reader;
+        if (isReversed) {
+          reader.toLastPageOrNextChapter();
+        } else {
+          reader.toFirstPageOrPrevChapter();
+        }
+      },
       icon: const Icon(Icons.first_page),
     );
 
     final nextChapterButton = IconButton.filledTonal(
-      onPressed: () => turnChapter(!isReversed),
+      onPressed: () {
+        final reader = context.reader;
+        if (isReversed) {
+          reader.toFirstPageOrPrevChapter();
+        } else {
+          reader.toLastPageOrNextChapter();
+        }
+      },
       icon: const Icon(Icons.last_page),
     );
 
