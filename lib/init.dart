@@ -10,6 +10,8 @@ import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/comic_source/comic_source.dart';
 import 'package:venera/foundation/eink_screen.dart';
 import 'package:venera/foundation/history.dart';
+// FORK-HOOK: H-UPDATE-DISABLE — fork update-check switch.
+import 'package:venera/fork/fork_config.dart';
 import 'package:venera/foundation/image_enhance_shader.dart';
 import 'package:venera/foundation/image_translation/pre_translation_tasks.dart';
 import 'package:venera/foundation/image_translation/translation_service.dart';
@@ -199,7 +201,9 @@ Future<void> _checkAppUpdates() async {
   }
 
   // App update check runs on each startup when enabled.
-  if (appdata.settings['checkUpdateOnStart'] == true) {
+  // FORK-HOOK: H-UPDATE-DISABLE — VeneraX Auto ships without in-app updates.
+  if (ForkConfig.appUpdateCheckEnabled &&
+      appdata.settings['checkUpdateOnStart'] == true) {
     await checkUpdateUi(false, false);
   }
 }

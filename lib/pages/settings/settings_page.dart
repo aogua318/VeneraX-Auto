@@ -13,6 +13,8 @@ import 'package:venera/components/app_update_dialog.dart';
 import 'package:venera/foundation/app.dart';
 import 'package:venera/foundation/appdata.dart';
 import 'package:venera/foundation/app_update.dart';
+// FORK-HOOK: H-UPDATE-DISABLE — fork identity and update-check switch.
+import 'package:venera/fork/fork_config.dart';
 import 'package:venera/foundation/update_delta.dart';
 import 'package:venera/foundation/update_manifest.dart';
 import 'package:venera/foundation/guide_document.dart';

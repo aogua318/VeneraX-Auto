@@ -1,0 +1,6 @@
+# Copy to android/key.properties (gitignored) and point at your own release
+# keystore. All machines and CI must use the same keystore to allow upgrades.
+storeFile=keystore.jks
+storePassword=CHANGE_ME
+keyAlias=venera
+keyPassword=CHANGE_ME

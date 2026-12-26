@@ -519,9 +519,12 @@ class MainActivity : FlutterFragmentActivity() {
     private fun applyLauncherIcon(alias: String): Boolean {
         if (alias !in launcherAliases) return false
         val pm = packageManager
+        // FORK-HOOK: H-ANDROID-ICON — activity-alias components live in the
+        // manifest namespace, which differs from applicationId in this fork.
+        val manifestPackage = javaClass.name.substringBeforeLast('.')
         fun setState(name: String, enabled: Boolean) {
             pm.setComponentEnabledSetting(
-                ComponentName(this, "$packageName.$name"),
+                ComponentName(this, "$manifestPackage.$name"),
                 if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP,

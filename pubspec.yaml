@@ -2,7 +2,8 @@ name: venera
 description: "A comic app."
 publish_to: 'none'
 
-version: 3.0.6+272
+# FORK-HOOK: H-FORK-VERSION — VeneraX Auto version (see AGENTS.md rules)
+version: 3.1.0+273
 
 environment:
   sdk: '>=3.12.0 <4.0.0'

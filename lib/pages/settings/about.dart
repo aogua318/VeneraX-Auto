@@ -53,7 +53,7 @@ class _AboutSettingsState extends State<AboutSettings> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'VeneraX · ${App.version}',
+                  '${ForkConfig.appName} · ${App.version}',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
@@ -78,28 +78,32 @@ class _AboutSettingsState extends State<AboutSettings> {
           title: 'Version and updates',
           common: true,
           children: [
-            ListTile(
-              title: Text("Check for updates".tl),
-              trailing: Button.filled(
-                isLoading: isCheckingUpdate,
-                child: Text("Check".tl),
-                onPressed: () {
-                  setState(() => isCheckingUpdate = true);
-                  checkUpdateUi().then((_) {
-                    if (mounted) setState(() => isCheckingUpdate = false);
-                  });
-                },
-              ).fixHeight(32),
-            ),
+            // FORK-HOOK: H-UPDATE-DISABLE — upstream update checks download the
+            // official package; VeneraX Auto keeps them off.
+            if (ForkConfig.appUpdateCheckEnabled) ...[
+              ListTile(
+                title: Text("Check for updates".tl),
+                trailing: Button.filled(
+                  isLoading: isCheckingUpdate,
+                  child: Text("Check".tl),
+                  onPressed: () {
+                    setState(() => isCheckingUpdate = true);
+                    checkUpdateUi().then((_) {
+                      if (mounted) setState(() => isCheckingUpdate = false);
+                    });
+                  },
+                ).fixHeight(32),
+              ),
+              _SwitchSetting(
+                title: "Check for updates on startup".tl,
+                settingKey: "checkUpdateOnStart",
+              ),
+            ],
             ListTile(
               title: Text('Changelog'.tl),
               subtitle: Text('View changes in this and previous versions'.tl),
               trailing: const Icon(Icons.history),
               onTap: () => context.to(() => ChangelogPage(version: App.version)),
-            ),
-            _SwitchSetting(
-              title: "Check for updates on startup".tl,
-              settingKey: "checkUpdateOnStart",
             ),
           ],
         ),
@@ -338,6 +342,8 @@ Future<void> checkUpdateUi([
   bool showMessageIfNoUpdate = true,
   bool delay = false,
 ]) async {
+  // FORK-HOOK: H-UPDATE-DISABLE — never query or offer upstream releases.
+  if (!ForkConfig.appUpdateCheckEnabled) return;
   try {
     var value = await _checkUpdateDetails();
     if (value.hasUpdate && value.release != null) {

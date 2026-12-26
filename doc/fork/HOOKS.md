@@ -16,6 +16,7 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 
 | ID | 位置（上游文件 / 符号） | 用途 | 状态 |
 |---|---|---|---|
+| H-FORK-VERSION | `pubspec.yaml` `version` | fork 版本号 `3.1.0+273`（按 AGENTS.md 规则递增） | 已实现 |
 | H-APP-SETTINGS | `lib/foundation/appdata.dart` `Settings._data` | 新增设置项默认值 | 计划 |
 | H-READER-INIT | `lib/pages/reader/reader.dart` `_ReaderState.initState/dispose` | 注册 Android 硬件按键监听、释放 | 计划 |
 | H-READER-KEY | `lib/pages/reader/reader.dart` `onKeyEvent` | 自定义 `inputKeyMap` 优先匹配（含 KeyRepeat） | 计划 |
@@ -35,9 +36,9 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 计划 |
 | H-COVER-ACTION | `lib/pages/reader/gesture.dart` / reader 扩展 | 当前页图片 provider 解析与设封面复用 | 计划 |
 | H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 计划 |
-| H-ANDROID-IDENTITY | `android/app/build.gradle`、`AndroidManifest.xml` | `applicationId` / 应用名 / 签名配置 | 计划 |
-| H-ANDROID-ICON | `MainActivity.kt` `applyLauncherIcon` | 改包名后 alias `ComponentName` 修复 | 计划 |
-| H-UPDATE-DISABLE | `lib/pages/settings/about.dart`、`lib/foundation/app_update.dart` 等 | 禁用应用内更新检查 | 计划 |
+| H-ANDROID-IDENTITY | `android/app/build.gradle` `defaultConfig.applicationId`；`AndroidManifest.xml` `application.android:label`；`res/values/strings.xml` `app_name` | `io.github.kyosee.venera.auto` / `VeneraX Auto` | 已实现 |
+| H-ANDROID-ICON | `MainActivity.kt` `applyLauncherIcon` | 改包名后 alias `ComponentName` 改用 manifest namespace 包名 | 已实现 |
+| H-UPDATE-DISABLE | `lib/fork/fork_config.dart`；`lib/init.dart` `_checkAppUpdates`；`lib/pages/settings/about.dart` `build` + `checkUpdateUi`；`settings_page.dart` import；`settings_search.dart` 两条目 `visible` | 禁用应用内更新检查与入口，关于页标题使用 `ForkConfig.appName` | 已实现 |
 
 ## 新增设置键登记
 

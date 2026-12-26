@@ -14,10 +14,11 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- 后台任务保活：请求系统免除电池优化，避免进入后台后进程被冻结 -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- FORK-HOOK: H-ANDROID-IDENTITY — distinct launcher name for coexistence -->
     <application
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:label="VeneraX"
+        android:label="VeneraX Auto"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <service

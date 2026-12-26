@@ -4,12 +4,18 @@
 
 ## 待发布 — 3.1.0+273（基于上游 3.0.6+272）
 
-### 基础设施（进行中）
+### 基础设施（已完成）
 - 从 `E:/Demo/github/VeneraX new/VeneraX-master` 迁移到纯 ASCII 路径 `E:/Demo/github/venerax-auto/VeneraX-master`。
 - 初始化本地 Git 仓库：`master` 基线提交并打 tag `upstream-3.0.6`，开发在 `custom` 分支。
 - 基线验证：Flutter 3.44.3 `flutter pub get` 成功；`flutter analyze` 0 error / 0 warning / 216 条既有 info（仅 lint）。
 - 新增 `AGENTS.md`、`doc/fork/{REQUIREMENTS,HOOKS,CHANGELOG,UPSTREAM_SYNC}.md`。
 - `.gitignore` 增加 fork 防误提交规则（APK/AAB/JKS/keystore/env/本机文件）。
+- fork 身份：`pubspec.yaml` 版本 `3.1.0+273`；`applicationId = io.github.kyosee.venera.auto`；Manifest/资源应用名 `VeneraX Auto`；关于页标题使用 `VeneraX Auto`。
+- 独立签名：生成 `android/keystore.jks`（alias `venera`，PKCS12，RSA 2048，10000 天）与本地 `android/key.properties`（均不入库）；证书 SHA-256 `84:8A:A3:3C:43:59:2A:91:C3:E4:13:60:1D:34:63:D2:71:C6:B1:3C:53:B9:45:F6:5F:A1:5F:89:E8:E2:A1:F2`，官方 3.0.6 APK 为 `497a8ded1cfb818b12226cffee3012e92d86801f5f2129ef0a32a8f2c59f9634`，已确认不同。补充 `android/key.properties.example` 模板。
+- 修复改包名后启动图标切换的 `ComponentName`（`MainActivity.applyLauncherIcon` 改用 manifest namespace 包名）。
+- 禁用应用内更新：新增 `lib/fork/fork_config.dart`（`ForkConfig.appUpdateCheckEnabled = false`）；启动检查、关于页入口/开关、设置搜索条目、`checkUpdateUi` 均为空操作/隐藏。
+- 验证：`flutter analyze` 仍为 0 error / 0 warning / 216 既有 info；`flutter test --no-pub test/settings_navigation_test.dart` 47 项全部通过。
+- 待办：本机缺少 `rust-toolchain.toml` 要求的 Rust 1.95 及 Android targets，完整 APK 构建会触发 rustup 下载，按用户要求暂未构建（待用户安装工具链后验证）。
 
 ### 待实现功能
 - [ ] 平滑自动滚动（毫秒/屏、触摸暂停恢复、章末停止/续滚、屏幕常亮）

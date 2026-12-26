@@ -694,13 +694,24 @@ final _settingsSearchIndex = <_SettingsSearchEntry>[
   _SettingsSearchEntry("DNS Overrides", 5, keywords: ["dns", "hosts", "sni"]),
 
   // --- 7: About ---
-  _SettingsSearchEntry("Check for updates", 7, keywords: ["update", "version"]),
+  // FORK-HOOK: H-UPDATE-DISABLE — update checks are hidden in this fork.
+  _SettingsSearchEntry(
+    "Check for updates",
+    7,
+    keywords: ["update", "version"],
+    visible: () => ForkConfig.appUpdateCheckEnabled,
+  ),
   _SettingsSearchEntry(
     'Changelog',
     7,
     keywords: ['release notes', 'version history', '历史版本', '歷史版本'],
   ),
-  _SettingsSearchEntry("Check for updates on startup", 7, keywords: ["update"]),
+  _SettingsSearchEntry(
+    "Check for updates on startup",
+    7,
+    keywords: ["update"],
+    visible: () => ForkConfig.appUpdateCheckEnabled,
+  ),
   _SettingsSearchEntry(
     "Guide",
     7,

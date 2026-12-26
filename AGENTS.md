@@ -11,8 +11,8 @@
 
 - 上游基线：`Kyosee/VeneraX` 3.0.6+272（本地 Git tag `upstream-3.0.6`，当前开发分支 `custom`）。
 - 本 fork 应用名：**VeneraX Auto**；Android `applicationId`：`io.github.kyosee.venera.auto`。
-- 目标版本：`3.1.0+273`。与官方 `io.github.kyosee.venera` 共存：**必须同时使用独立包名和独立签名 keystore**。
-- 应用内更新检查已禁用/必须保持禁用（上游配置指向官方仓库，会误导下载官方包）。
+- 当前版本：`3.1.0+273`。与官方 `io.github.kyosee.venera` 共存：**必须同时使用独立包名和独立签名 keystore**。
+- 应用内更新检查已禁用（`lib/fork/fork_config.dart` 中 `ForkConfig.appUpdateCheckEnabled = false`）；不得重新启用上游更新/下载流程，除非改指本 fork 仓库并确认签名策略。
 - 参考实现仅作行为参考：`../_archive/VeneraX-Auto-master`（旧版 2.3.4）与官方 APK `../_archive/VeneraX-3.0.6.apk` 均在仓库外，**不要提交进本仓库**。
 - 许可证：GPLv3，保留 `LICENSE`、上游归属与免责声明，不冒充官方发布。
 
@@ -30,6 +30,7 @@
 - Java：CI 使用 Java 17；本机可用 17/21。Android NDK：`28.0.13004108`。
 - 基线状态（3.0.6 原样）：`flutter pub get` 成功；`flutter analyze` 为 0 error / 0 warning / 216 条既有 info（多来自本地 `packages/` 与上游代码）。新代码不允许引入 error/warning，尽量不新增 info。
 - 国内镜像环境（`PUB_HOSTED_URL=https://pub.flutter-io.cn` 等）偶尔会导致首次 `flutter pub get` 下载失败，重试即可。
+- **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及 5 个 targets，本机尚未安装；因此完整 APK 构建（会运行 OCR 的 `rustc` 预构建任务）会触发 rustup 下载，需待用户安装后再构建。纯 Dart 静态分析与测试不受影响。
 - 迁移或移动目录后需清理 `.dart_tool/`、`build/`、`android/.gradle/`、`android/app/.cxx/` 后重新 `flutter pub get`。
 - 常用命令：
   ```bash
@@ -43,9 +44,10 @@
 
 ## 签名与共存
 
-- 生成/使用独立 release keystore（建议 `android/keystore.jks` 或仓库外安全路径），通过本地 `android/key.properties` 引用；**两者都被 `.gitignore` 忽略，禁止提交**。
+- 生成/使用独立 release keystore（`android/keystore.jks`，alias `venera`；模板见 `android/key.properties.example`），通过本地 `android/key.properties` 引用；**两者都被 `.gitignore` 忽略，禁止提交**。
+- 本机已生成的新证书 SHA-256：`84:8A:A3:3C:43:59:2A:91:C3:E4:13:60:1D:34:63:D2:71:C6:B1:3C:53:B9:45:F6:5F:A1:5F:89:E8:E2:A1:F2`；官方 3.0.6 APK 证书 SHA-256：`497a8ded1cfb818b12226cffee3012e92d86801f5f2129ef0a32a8f2c59f9634`（已确认不同）。
 - 所有设备与 CI 必须使用同一把 release keystore，否则 APK 无法覆盖升级；Keystore 与密码另行备份，不写进仓库或聊天记录。
-- 当前 `android/app/build.gradle` 缺少 `android/key.properties` 会直接报错；首次配置 fork 时创建本地文件（`storeFile` 用相对 `android/` 的路径如 `keystore.jks`）。
+- 当前 `android/app/build.gradle` 缺少 `android/key.properties` 会直接报错；`storeFile` 使用相对 `android/` 的路径（`keystore.jks`）。
 - 修改 `applicationId` 后需检查 `MainActivity.kt` 中依赖 `packageName` 的组件名逻辑（启动图标 alias 使用 `namespace` 包名，不能用 `applicationId` 拼接）。
 
 ## 代码组织与 Hook 规范
