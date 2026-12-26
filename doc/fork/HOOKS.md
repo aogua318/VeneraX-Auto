@@ -20,7 +20,7 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-APP-SETTINGS | `lib/foundation/appdata.dart` `Settings._data` | 新增设置项默认值 | 已实现（自动滚动；其余功能实施时追加） |
 | H-READER-INIT | `lib/pages/reader/reader.dart` `_ReaderState.initState/dispose` | 注册 Android 硬件按键监听、释放 | 计划 |
 | H-READER-KEY | `lib/pages/reader/reader.dart` `onKeyEvent` | 自定义 `inputKeyMap` 优先匹配（含 KeyRepeat） | 计划 |
-| H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 进行中（组合翻章；切本随第 6 项、其余随第 2/5 项） |
+| H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 进行中（组合翻章、调速；切本随第 6 项、其余随第 2 项） |
 | H-READER-VOLUME | `lib/pages/reader/reader.dart` `_VolumeListener` | 音量键接到 `toNextChapterOrComic` / `toPrevChapterOrComic` | 计划 |
 | H-READER-AUTOTURN | `lib/pages/reader/reader.dart` `_AutoPageTurner` | 自动滚动/自动翻页章末与屏幕常亮联动 | 计划 |
 | H-CONT-TURN | `lib/pages/reader/continuous_mode.dart` `turnPage` | 固定距离滚动分支 | 已实现 |

@@ -287,5 +287,69 @@ void main() {
         await closeReader(tester, history);
       }
     }
+    // 4. Speed keys step by 100 ms, honor the reader scope and clamp.
+    {
+      final history = await openReader(tester);
+      try {
+        final dynamic reader = tester.state(find.byType(Reader));
+        appdata.settings['autoScrollMsPerScreen'] = 5000;
+        appdata.settings.setEnabledDeviceSpecificSettings(true);
+        appdata.settings.setEnabledComicSpecificSettings(
+          _comicId,
+          _sourceKey,
+          true,
+        );
+        int comicSpeed() =>
+            appdata.settings.getReaderSetting(
+              _comicId,
+              _sourceKey,
+              'autoScrollMsPerScreen',
+            )
+            as int;
+        await tester.runAsync(() async {
+          reader.increaseScrollSpeed();
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        });
+        await tester.pump();
+        expect(comicSpeed(), 4900);
+        expect(appdata.settings['autoScrollMsPerScreen'], 5000);
+        await tester.runAsync(() async {
+          reader.decreaseScrollSpeed();
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        });
+        expect(comicSpeed(), 5000);
+        await tester.runAsync(() async {
+          reader.decreaseScrollSpeed();
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        });
+        expect(comicSpeed(), 5100);
+        appdata.settings.setReaderSetting(
+          _comicId,
+          _sourceKey,
+          'autoScrollMsPerScreen',
+          100,
+        );
+        await tester.runAsync(() async {
+          reader.increaseScrollSpeed();
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        });
+        expect(comicSpeed(), 100);
+        appdata.settings.setReaderSetting(
+          _comicId,
+          _sourceKey,
+          'autoScrollMsPerScreen',
+          600000,
+        );
+        await tester.runAsync(() async {
+          reader.decreaseScrollSpeed();
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        });
+        expect(comicSpeed(), 600000);
+        await tester.pump(const Duration(seconds: 3));
+        expect(tester.takeException(), isNull);
+      } finally {
+        await closeReader(tester, history);
+      }
+    }
   });
 }

@@ -704,6 +704,31 @@ class _ReaderState extends State<Reader>
     }
   }
 
+  // FORK-HOOK: H-READER-ACTIONS — key-driven auto scroll speed steps.
+  void increaseScrollSpeed() => _adjustAutoScrollSpeed(-autoScrollMsPerScreenStep);
+
+  void decreaseScrollSpeed() => _adjustAutoScrollSpeed(autoScrollMsPerScreenStep);
+
+  void _adjustAutoScrollSpeed(int deltaMs) {
+    final current = autoScrollMsPerScreenOf(
+      effectiveSetting(autoScrollMsPerScreenSetting),
+    );
+    final next = adjustAutoScrollMsPerScreen(current, deltaMs);
+    appdata.settings.setEffectiveReaderSetting(
+      cid,
+      type.sourceKey,
+      autoScrollMsPerScreenSetting,
+      next,
+    );
+    appdata.saveData();
+    if (!mounted) return;
+    context.showMessage(
+      message: 'Auto scroll: @ms ms per screen'.tlParams({'ms': next}),
+    );
+    _scaffoldState?.update();
+    update();
+  }
+
   @override
   int get maxChapter => widget.chapters?.length ?? 1;
 
