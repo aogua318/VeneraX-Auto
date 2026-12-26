@@ -161,9 +161,14 @@ class ComicTile extends StatelessWidget {
     this.onTap,
     this.onLongPressed,
     this.heroID,
+    // FORK-HOOK: H-FAVORITES-GRID — per-page display mode override.
+    this.displayMode,
   });
 
   final Comic comic;
+
+  /// Overrides the global `comicDisplayMode` (`detailed` / `brief`) when set.
+  final String? displayMode;
 
   final bool enableLongPressed;
 
@@ -454,7 +459,8 @@ class ComicTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var type = appdata.settings['comicDisplayMode'];
+    // FORK-HOOK: H-FAVORITES-GRID — favorites page may override the layout.
+    var type = displayMode ?? appdata.settings['comicDisplayMode'];
 
     final comicType = ComicType.fromKey(comic.sourceKey);
     var isFavorite = appdata.settings['showFavoriteStatusOnTile']

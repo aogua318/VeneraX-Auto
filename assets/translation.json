@@ -2383,7 +2383,9 @@
     "Loading @title…": "正在加载 @title…",
     "Failed to load comic": "加载漫画失败",
     "No chapters available": "没有可用章节",
-    "Set current page as cover": "当前页设为封面"
+    "Set current page as cover": "当前页设为封面",
+    "Switch to grid view": "切换到网格视图",
+    "Switch to list view": "切换到列表视图"
   },
   "zh_TW": {
     "Portable mode": "可攜模式",
@@ -4769,6 +4771,8 @@
     "Loading @title…": "正在載入 @title…",
     "Failed to load comic": "載入漫畫失敗",
     "No chapters available": "沒有可用章節",
-    "Set current page as cover": "目前頁面設為封面"
+    "Set current page as cover": "目前頁面設為封面",
+    "Switch to grid view": "切換到網格檢視",
+    "Switch to list view": "切換到清單檢視"
   }
 }

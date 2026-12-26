@@ -1,11 +1,14 @@
 part of '../favorites_page.dart';
 
 class _ReorderComicsPage extends StatefulWidget {
-  const _ReorderComicsPage(this.name, this.onReorder);
+  const _ReorderComicsPage(this.name, this.onReorder, {this.displayMode});
 
   final String name;
 
   final void Function(List<FavoriteItem>) onReorder;
+
+  // FORK-HOOK: H-FAVORITES-GRID — keep favorites layout while reordering.
+  final String? displayMode;
 
   @override
   State<_ReorderComicsPage> createState() => _ReorderComicsPageState();
@@ -51,7 +54,7 @@ class _ReorderComicsPageState extends State<_ReorderComicsPage> {
 
   @override
   Widget build(BuildContext context) {
-    var type = appdata.settings['comicDisplayMode'];
+    var type = widget.displayMode ?? appdata.settings['comicDisplayMode'];
     var tiles = comics.map((e) {
       var comicSource = e.type.comicSource;
       return ComicTile(
@@ -70,6 +73,7 @@ class _ReorderComicsPageState extends State<_ReorderComicsPage> {
           null,
           null,
         ),
+        displayMode: widget.displayMode,
       );
     }).toList();
     return Scaffold(
@@ -140,7 +144,10 @@ class _ReorderComicsPageState extends State<_ReorderComicsPage> {
           return GridView(
             key: _key,
             controller: _scrollController,
-            gridDelegate: SliverGridDelegateWithComics(context),
+            gridDelegate: SliverGridDelegateWithComics(
+              context,
+              displayMode: widget.displayMode,
+            ),
             children: children,
           );
         },

@@ -16,9 +16,13 @@ class SliverGridComics extends StatefulWidget {
     this.enableContextMenu = true,
     this.swipeActionBuilder,
     this.hideBlocked = true,
+    // FORK-HOOK: H-FAVORITES-GRID — optional layout override for the host page.
+    this.displayMode,
   });
 
   final List<Comic> comics;
+
+  final String? displayMode;
 
   /// Library pages pass false: their items live on this device, and a hidden
   /// one could no longer be opened or deleted (issues #323, #324).
@@ -131,6 +135,7 @@ class _SliverGridComicsState extends State<SliverGridComics> {
       onLongPressed: widget.onLongPressed,
       onLongPressedWithIndex: widget.onLongPressedWithIndex,
       swipeActionBuilder: widget.swipeActionBuilder,
+      displayMode: widget.displayMode,
     );
   }
 }
@@ -150,9 +155,12 @@ class _SliverGridComics extends StatelessWidget {
     this.onLongPressedWithIndex,
     this.selection,
     this.swipeActionBuilder,
+    this.displayMode,
   });
 
   final List<Comic> comics;
+
+  final String? displayMode;
 
   final List<int> heroIDs;
 
@@ -209,6 +217,7 @@ class _SliverGridComics extends StatelessWidget {
               ? () => onLongPressed!(comics[index], heroIDs[index])
               : null,
           heroID: enableHero ? heroIDs[index] : null,
+          displayMode: displayMode,
         );
         Widget tile = comic;
         if (selection != null) {
@@ -241,7 +250,10 @@ class _SliverGridComics extends StatelessWidget {
         }
         return tile;
       }, childCount: comics.length),
-      gridDelegate: SliverGridDelegateWithComics(context),
+      gridDelegate: SliverGridDelegateWithComics(
+        context,
+        displayMode: displayMode,
+      ),
     );
   }
 }

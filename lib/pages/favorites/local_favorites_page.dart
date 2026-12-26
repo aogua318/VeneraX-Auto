@@ -587,6 +587,21 @@ class _LocalFavoritesPageState extends State<_LocalFavoritesPage>
 
   var scrollController = ScrollController();
 
+  // FORK-HOOK: H-FAVORITES-GRID — independent favorites view switch.
+  String get favoritesDisplayMode => effectiveFavoritesDisplayMode(
+    appdata.settings[favoritesViewModeSetting],
+    appdata.settings['comicDisplayMode'],
+  );
+
+  void toggleFavoritesView() {
+    appdata.settings[favoritesViewModeSetting] = toggledFavoritesViewMode(
+      appdata.settings[favoritesViewModeSetting],
+      appdata.settings['comicDisplayMode'],
+    );
+    appdata.saveData();
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     var title = favPage.folder ?? "Unselected".tl;
@@ -613,6 +628,20 @@ class _LocalFavoritesPageState extends State<_LocalFavoritesPage>
               child: Text(title),
             ),
             actions: [
+              Tooltip(
+                message: (favoritesDisplayMode == 'brief'
+                        ? "Switch to list view"
+                        : "Switch to grid view")
+                    .tl,
+                child: IconButton(
+                  icon: Icon(
+                    favoritesDisplayMode == 'brief'
+                        ? Icons.view_list
+                        : Icons.grid_view,
+                  ),
+                  onPressed: toggleFavoritesView,
+                ),
+              ),
               Tooltip(
                 message: "Sort".tl,
                 child: IconButton(
@@ -718,11 +747,13 @@ class _LocalFavoritesPageState extends State<_LocalFavoritesPage>
                       onClick: () {
                         context
                             .to(() {
-                              return _ReorderComicsPage(widget.folder, (
-                                comics,
-                              ) {
-                                this.comics = comics;
-                              });
+                              return _ReorderComicsPage(
+                                widget.folder,
+                                (comics) {
+                                  this.comics = comics;
+                                },
+                                displayMode: favoritesDisplayMode,
+                              );
                             })
                             .then((value) {
                               if (mounted) {
@@ -966,6 +997,7 @@ class _LocalFavoritesPageState extends State<_LocalFavoritesPage>
         else
           SliverGridComics(
             comics: currentComics,
+            displayMode: favoritesDisplayMode,
             selections: selectedItems,
             enableContextMenu: !multiSelectMode,
             swipeActionBuilder: multiSelectMode

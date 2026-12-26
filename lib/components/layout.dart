@@ -95,14 +95,18 @@ double _briefComicTitleHeight(BuildContext context, {bool scaled = true}) {
 }
 
 class SliverGridDelegateWithComics extends SliverGridDelegate {
-  SliverGridDelegateWithComics(BuildContext context)
+  // FORK-HOOK: H-FAVORITES-GRID — optional per-page display mode override.
+  SliverGridDelegateWithComics(BuildContext context, {this.displayMode})
     : titleHeight = _briefComicTitleHeight(context),
       originalTitleHeight = _briefComicTitleHeight(context, scaled: false) / 2;
 
   final double titleHeight;
   final double originalTitleHeight;
 
-  final bool useBriefMode = appdata.settings['comicDisplayMode'] == 'brief';
+  final String? displayMode;
+
+  bool get useBriefMode =>
+      (displayMode ?? appdata.settings['comicDisplayMode']) == 'brief';
 
   final double scale = (appdata.settings['comicTileScale'] as num).toDouble();
 

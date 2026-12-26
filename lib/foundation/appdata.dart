@@ -438,6 +438,8 @@ class Settings with ChangeNotifier {
     'continuousScrollDistance': 50, // 10 - 100 percent of viewport
     // null = built-in default bindings; a map (even {}) replaces them.
     'inputKeyMap': null,
+    // Favorites page view: auto follows comicDisplayMode; list/grid override.
+    'favoritesViewMode': 'auto',
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
     'adaptiveReading': false,
     'adaptivePagedMode': 'galleryLeftToRight',

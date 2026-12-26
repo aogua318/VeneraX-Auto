@@ -14,6 +14,8 @@ import 'package:venera/foundation/comic_type.dart';
 import 'package:venera/foundation/consts.dart';
 import 'package:venera/foundation/favorites.dart';
 import 'package:venera/foundation/favorites_meta.dart';
+// FORK-HOOK: H-FAVORITES-GRID — favorites-only list/grid view mode.
+import 'package:venera/fork/favorites_view_mode.dart';
 import 'package:venera/foundation/history.dart';
 import 'package:venera/foundation/history_tasks.dart';
 import 'package:venera/foundation/local.dart';

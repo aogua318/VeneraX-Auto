@@ -17,7 +17,11 @@ class ComicList extends StatefulWidget {
     this.enableSelection = false,
     this.scrollbar = true,
     this.scrollbarTopPadding = 0,
+    // FORK-HOOK: H-FAVORITES-GRID — optional favorites-page layout override.
+    this.displayMode,
   });
+
+  final String? displayMode;
 
   final Future<Res<List<Comic>>> Function(int page)? loadPage;
 
@@ -311,6 +315,7 @@ class ComicListState extends State<ComicList> {
   Widget _buildGrid(List<Comic> comics, {void Function()? onLastItemBuild}) {
     return SliverGridComics(
       comics: comics,
+      displayMode: widget.displayMode,
       enableContextMenu: !_selecting,
       onLastItemBuild: onLastItemBuild,
       menuBuilder: _selecting

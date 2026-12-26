@@ -505,7 +505,7 @@ class _CreateFolderDialogState extends State<_CreateFolderDialog> {
   }
 }
 
-class _FavoriteFolder extends StatelessWidget {
+class _FavoriteFolder extends StatefulWidget {
   _FavoriteFolder(this.data, this.folderID, this.title);
 
   final FavoriteData data;
@@ -517,14 +517,53 @@ class _FavoriteFolder extends StatelessWidget {
   final comicListKey = GlobalKey<ComicListState>();
 
   @override
+  State<_FavoriteFolder> createState() => _FavoriteFolderState();
+}
+
+class _FavoriteFolderState extends State<_FavoriteFolder> {
+  // FORK-HOOK: H-FAVORITES-GRID — independent favorites view switch.
+  String get favoritesDisplayMode => effectiveFavoritesDisplayMode(
+    appdata.settings[favoritesViewModeSetting],
+    appdata.settings['comicDisplayMode'],
+  );
+
+  void toggleFavoritesView() {
+    appdata.settings[favoritesViewModeSetting] = toggledFavoritesViewMode(
+      appdata.settings[favoritesViewModeSetting],
+      appdata.settings['comicDisplayMode'],
+    );
+    appdata.saveData();
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final data = widget.data;
+    final title = widget.title;
+    final folderID = widget.folderID;
+    final comicListKey = widget.comicListKey;
     return ComicList(
       key: comicListKey,
+      displayMode: favoritesDisplayMode,
       enablePageStorage: true,
       scrollbarTopPadding: context.padding.top + 56,
       leadingSliver: SliverAppbar(
         title: Text(title),
         actions: [
+          Tooltip(
+            message: (favoritesDisplayMode == 'brief'
+                    ? "Switch to list view"
+                    : "Switch to grid view")
+                .tl,
+            child: IconButton(
+              icon: Icon(
+                favoritesDisplayMode == 'brief'
+                    ? Icons.view_list
+                    : Icons.grid_view,
+              ),
+              onPressed: toggleFavoritesView,
+            ),
+          ),
           MenuButton(
             entries: [
               MenuEntry(
