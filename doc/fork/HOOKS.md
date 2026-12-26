@@ -23,16 +23,16 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 计划 |
 | H-READER-VOLUME | `lib/pages/reader/reader.dart` `_VolumeListener` | 音量键接到 `toNextChapterOrComic` / `toPrevChapterOrComic` | 计划 |
 | H-READER-AUTOTURN | `lib/pages/reader/reader.dart` `_AutoPageTurner` | 自动滚动/自动翻页章末与屏幕常亮联动 | 计划 |
-| H-CONT-TURN | `lib/pages/reader/continuous_mode.dart` `turnPage` | 固定距离滚动分支 | 计划 |
+| H-CONT-TURN | `lib/pages/reader/continuous_mode.dart` `turnPage` | 固定距离滚动分支 | 已实现 |
 | H-CONT-AUTOSCROLL | `lib/pages/reader/continuous_mode.dart` 自动滚动区 | 毫秒/屏速度、触摸暂停/恢复、章末停止/续滚、无下章切本 | 已实现（无下章切本随第 6 项接入） |
-| H-CONT-KEY | `lib/pages/reader/continuous_mode.dart` `handleKeyEvent` | 方向键复用统一翻页逻辑 | 计划 |
+| H-CONT-KEY | `lib/pages/reader/continuous_mode.dart` `handleKeyEvent` | 方向键复用统一翻页逻辑 | 已实现 |
 | H-CONT-EDGE | `lib/pages/reader/continuous_mode.dart` 边缘翻章/悬浮按钮 | 接入切本回退 | 计划 |
 | H-SCAFFOLD-BOTTOM | `lib/pages/reader/scaffold.dart` 底部首/尾页按钮 | 改为 `toFirstPageOrPrevChapter` / `toLastPageOrNextChapter` | 计划 |
 | H-SCAFFOLD-FLOAT | `lib/pages/reader/scaffold.dart` 悬浮章节箭头 | 切章/切本统一入口 | 计划 |
 | H-SCAFFOLD-MORE | `lib/pages/reader/scaffold.dart` `buildMoreMenuEntries` | “当前页设为封面”菜单项 | 计划 |
 | H-SCAFFOLD-AUTOBAR | `lib/pages/reader/scaffold.dart` `buildAutoTurnBar` | 滚屏速度显示/调速改为毫秒/屏 | 已实现 |
-| H-SETTINGS-READER | `lib/pages/settings/reader.dart` | 插入 fork 设置区（自动滚动/下一页/外设按键映射） | 进行中（自动滚动） |
-| H-SETTINGS-SEARCH | `lib/pages/settings/settings_search.dart` | 新设置项搜索索引 | 进行中（自动滚动） |
+| H-SETTINGS-READER | `lib/pages/settings/reader.dart` | 插入 fork 设置区（自动滚动/下一页/外设按键映射） | 进行中（自动滚动、下一页行为） |
+| H-SETTINGS-SEARCH | `lib/pages/settings/settings_search.dart` | 新设置项搜索索引 | 进行中（自动滚动、下一页行为） |
 | H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 计划 |
 | H-COVER-ACTION | `lib/pages/reader/gesture.dart` / reader 扩展 | 当前页图片 provider 解析与设封面复用 | 计划 |
 | H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 计划 |

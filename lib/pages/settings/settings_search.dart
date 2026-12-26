@@ -66,6 +66,8 @@ class _SettingsSearchEntry {
     'Auto page turning interval' => 'Auto scroll speed',
     'Auto scroll at chapter end' ||
     'Resume auto scroll after touch' => 'Auto page turning mode',
+    'Scroll distance (% of screen)' => 'Next page behavior',
+    'Next page behavior' => 'Reading mode',
     'Refresh color' ||
     'Refresh every N pages' ||
     'Refresh duration (ms)' => 'Full refresh on page turn',
@@ -93,6 +95,8 @@ class _SettingsSearchEntry {
         'Split wide pages',
         'Center page after turning',
         'Spacing between pages',
+        'Next page behavior',
+        'Scroll distance (% of screen)',
       ].contains(title)) {
         return 'Page layout';
       }
@@ -376,6 +380,16 @@ final _settingsSearchIndex = <_SettingsSearchEntry>[
   _SettingsSearchEntry('Split wide pages', 1, keywords: ['split']),
   _SettingsSearchEntry('Center page after turning', 1),
   _SettingsSearchEntry('Spacing between pages', 1),
+  _SettingsSearchEntry(
+    'Next page behavior',
+    1,
+    keywords: ['page', 'scroll', 'continuous', 'turn', 'distance'],
+  ),
+  _SettingsSearchEntry(
+    'Scroll distance (% of screen)',
+    1,
+    keywords: ['scroll', 'distance', 'continuous', 'percent'],
+  ),
   _SettingsSearchEntry(
     'Enter fullscreen when reading starts',
     1,

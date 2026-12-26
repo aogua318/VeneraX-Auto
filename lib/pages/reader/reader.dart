@@ -24,6 +24,8 @@ import 'package:venera/foundation/adaptive_reading.dart';
 import 'package:venera/foundation/auto_page_turning.dart';
 // FORK-HOOK: H-CONT-AUTOSCROLL — fork auto-scroll helpers.
 import 'package:venera/fork/auto_scroll.dart';
+// FORK-HOOK: H-CONT-TURN — continuous next-page behavior helpers.
+import 'package:venera/fork/next_page_behavior.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/chapter_duplicates.dart';
 import 'package:venera/foundation/comic_cover_store.dart';
@@ -1272,7 +1274,11 @@ abstract mixin class _ReaderLocation {
   bool toNextPage() {
     // 连续模式自行在扁平 entry 序列里移动（可跨衔接页/跨章），不走按页码
     // 重建的老路径，避免翻页触发本章重载(bug#117-4)与卡在章尾(bug#117-5)。
-    if (_imageViewController?.turnPage(true) == true) {
+    // FORK-HOOK: H-CONT-TURN — continuous turnPage failures (distance-mode
+    // scroll boundary) must reach chapter/book fallback, not toPage(page + 1).
+    final view = _imageViewController;
+    if (view is _ContinuousModeState) return view.turnPage(true);
+    if (view?.turnPage(true) == true) {
       return true;
     }
     return toPage(page + 1);
@@ -1280,7 +1286,9 @@ abstract mixin class _ReaderLocation {
 
   /// Returns true if the page is changed
   bool toPrevPage() {
-    if (_imageViewController?.turnPage(false) == true) {
+    final view = _imageViewController;
+    if (view is _ContinuousModeState) return view.turnPage(false);
+    if (view?.turnPage(false) == true) {
       return true;
     }
     return toPage(page - 1);

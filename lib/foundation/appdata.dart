@@ -434,6 +434,8 @@ class Settings with ChangeNotifier {
     'autoScrollMsPerScreen': 5000, // 100 - 600000 ms per screen
     'autoScrollOnChapterEnd': 'stop', // stop, nextChapter
     'autoScrollResumeAfterTouch': false,
+    'continuousNextPageMode': 'page', // page, distance
+    'continuousScrollDistance': 50, // 10 - 100 percent of viewport
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
     'adaptiveReading': false,
     'adaptivePagedMode': 'galleryLeftToRight',

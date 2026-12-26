@@ -1934,6 +1934,13 @@ class _ContinuousModeState extends State<_ContinuousMode>
   @override
   bool turnPage(bool forward) {
     if (_entries.isEmpty) return false;
+    // FORK-HOOK: H-CONT-TURN — fixed-distance scrolling mode.
+    if (continuousNextPageModeOf(
+          reader.effectiveSetting(continuousNextPageModeSetting),
+        ) ==
+        continuousNextPageModeDistance) {
+      return _turnPageByDistance(forward);
+    }
     final intended = _pageTurnCoordinator.intendedTarget;
     final curIdx = intended == null
         ? _indexOfEntry(reader.chapter, reader.page)
@@ -2063,6 +2070,36 @@ class _ContinuousModeState extends State<_ContinuousMode>
             }
           }),
     );
+  }
+
+  /// Scrolls a fixed fraction of the viewport along the reading direction.
+  /// Returns false when this turn ends at the scroll boundary so the caller
+  /// can fall back to the next/previous chapter (or comic).
+  bool _turnPageByDistance(bool forward) {
+    if (!_scrollController.hasClients) return false;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return false;
+    final result = continuousDistanceScrollTarget(
+      currentPixels: position.pixels,
+      viewportExtent: position.viewportDimension,
+      percent: continuousScrollDistanceOf(
+        reader.effectiveSetting(continuousScrollDistanceSetting),
+      ),
+      forward: forward,
+      minScrollExtent: position.minScrollExtent,
+      maxScrollExtent: position.maxScrollExtent,
+    );
+    if ((result.target - position.pixels).abs() < 0.5) return false;
+    _cancelProgrammaticPageTurn();
+    _futurePosition = null;
+    unawaited(
+      _scrollController.animateTo(
+        result.target,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.ease,
+      ),
+    );
+    return !result.reachedBoundary;
   }
 
   @override
@@ -2239,18 +2276,11 @@ class _ContinuousModeState extends State<_ContinuousMode>
         event.logicalKey == LogicalKeyboardKey.arrowRight) {
       forward = false;
     }
+    // FORK-HOOK: H-CONT-KEY — arrow keys use the unified page-turn path.
     if (forward == true) {
-      scrollController.animateTo(
-        scrollController.offset + context.height * 0.25,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.ease,
-      );
+      reader.onDown();
     } else if (forward == false) {
-      scrollController.animateTo(
-        scrollController.offset - context.height * 0.25,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.ease,
-      );
+      reader.onUp();
     }
   }
 

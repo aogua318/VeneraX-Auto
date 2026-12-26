@@ -754,6 +754,48 @@ class _ReaderSettingsState extends State<ReaderSettings> {
                     'continuous',
                   ) ??
                   false)
+                ...[
+                  SelectSetting(
+                    title: "Next page behavior".tl,
+                    settingKey: continuousNextPageModeSetting,
+                    optionTranslation: {
+                      continuousNextPageModePage: "Turn by page".tl,
+                      continuousNextPageModeDistance: "Fixed distance".tl,
+                    },
+                    onChanged: () {
+                      refreshSettings();
+                      widget.onChanged?.call(continuousNextPageModeSetting);
+                    },
+                    comicId: isEnabledSpecificSettings ? widget.comicId : null,
+                    comicSource: isEnabledSpecificSettings
+                        ? widget.comicSource
+                        : null,
+                    useDeviceSettings: useDeviceSpecificSettings,
+                  ),
+                  if (continuousNextPageModeOf(
+                        _effectiveSetting(continuousNextPageModeSetting),
+                      ) ==
+                      continuousNextPageModeDistance)
+                    _SliderSetting(
+                      title: "Scroll distance (% of screen)".tl,
+                      settingsIndex: continuousScrollDistanceSetting,
+                      interval: continuousScrollDistanceStep.toDouble(),
+                      min: continuousScrollDistanceMin.toDouble(),
+                      max: continuousScrollDistanceMax.toDouble(),
+                      onChanged: () {
+                        widget.onChanged?.call(continuousScrollDistanceSetting);
+                      },
+                      comicId: isEnabledSpecificSettings ? widget.comicId : null,
+                      comicSource: isEnabledSpecificSettings
+                          ? widget.comicSource
+                          : null,
+                      useDeviceSettings: useDeviceSpecificSettings,
+                    ),
+                ],
+              if ((_effectiveSetting('readerMode') as String?)?.startsWith(
+                    'continuous',
+                  ) ??
+                  false)
                 _SliderSetting(
                   title: "Spacing between pages".tl,
                   settingsIndex: "readerPageSpacing",
