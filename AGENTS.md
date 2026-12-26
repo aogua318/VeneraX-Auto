@@ -11,6 +11,7 @@
 ## 项目定位
 
 - 上游基线：`Kyosee/VeneraX` 3.0.6+272（本地 Git tag `upstream-3.0.6`，当前开发分支 `custom`）。
+- 本 fork 远端：`origin` = `https://github.com/aogua318/VeneraX-Auto.git`（`master` 上游基线 / `custom` 开发分支 / `upstream-3.0.6` tag 已推送；默认分支建议在 GitHub 设置为 `custom`）。
 - 本 fork 应用名：**VeneraX Auto**；Android `applicationId`：`io.github.kyosee.venera.auto`。
 - 当前版本：`3.1.0+273`。与官方 `io.github.kyosee.venera` 共存：**必须同时使用独立包名和独立签名 keystore**。
 - 应用内更新检查已禁用（`lib/fork/fork_config.dart` 中 `ForkConfig.appUpdateCheckEnabled = false`）；不得重新启用上游更新/下载流程，除非改指本 fork 仓库并确认签名策略。

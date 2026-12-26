@@ -16,6 +16,7 @@
 - 禁用应用内更新：新增 `lib/fork/fork_config.dart`（`ForkConfig.appUpdateCheckEnabled = false`）；启动检查、关于页入口/开关、设置搜索条目、`checkUpdateUi` 均为空操作/隐藏。
 - 验证：`flutter analyze` 仍为 0 error / 0 warning / 216 既有 info；`flutter test --no-pub test/settings_navigation_test.dart` 47 项全部通过。
 - 环境检查（2026-12-26）：按 `BUILD_ENV.md` 逐项核对，工具齐全（Git 2.55、Flutter 3.44.3/Dart 3.12.2、JDK 21 与 JDK 17、Android SDK platform-36/build-tools 36.0.0/platform-tools/NDK 28.0.13004108、Python 3.13.1、Rust 1.95.0 + 5 targets、Gradle 8.13 已缓存、ONNX Runtime 依赖已缓存、Node v24 可选可用、`local.properties` 与 keystore/key.properties 正常且指纹一致）。完整 APK 构建尚未执行。
+- GitHub 同步：本地仓库已关联 `origin = https://github.com/aogua318/VeneraX-Auto.git`，已推送 `master`、`custom` 与基线 tag `upstream-3.0.6`；未推送任何发布 tag，未包含 keystore/key.properties。
 - 文档：新增 `doc/fork/BUILD_ENV.md`（完整构建工具清单、PowerShell 安装/验证命令、产物与校验方式、常见问题），`AGENTS.md` 环境章节同步引用并补充必需工具总览（Flutter 3.44.3、JDK 17/21、Android SDK platform 36/build-tools 36.0.0/NDK 28.0.13004108/platform-tools、Python 3、Rust 1.95+5 targets、Gradle 8.13）。
 
 ### 待实现功能
