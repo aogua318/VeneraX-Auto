@@ -351,5 +351,40 @@ void main() {
         await closeReader(tester, history);
       }
     }
+    // 4. Jump actions move by the configured count, clamped to the chapter.
+    {
+      final history = await openReader(tester);
+      try {
+        final dynamic reader = tester.state(find.byType(Reader));
+        appdata.settings['inputJumpPageCount'] = 2;
+        appdata.settings['inputKeyMap'] = {
+          'fl:${LogicalKeyboardKey.keyJ.keyId}':
+              InputAction.jumpForwardPages.name,
+          'fl:${LogicalKeyboardKey.keyK.keyId}':
+              InputAction.jumpBackwardPages.name,
+        };
+        reader.onKeyEvent(down(LogicalKeyboardKey.keyJ));
+        await tester.pumpAndSettle();
+        expect(reader.page, 3);
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
+        // Already at the chapter's last page: forward jump stays clamped.
+        reader.onKeyEvent(down(LogicalKeyboardKey.keyJ));
+        await tester.pumpAndSettle();
+        expect(reader.page, 3);
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 320)),
+        );
+        reader.onKeyEvent(down(LogicalKeyboardKey.keyK));
+        await tester.pumpAndSettle();
+        expect(reader.page, 1);
+        expect(tester.takeException(), isNull);
+      } finally {
+        appdata.settings['inputJumpPageCount'] = 10;
+        appdata.settings['inputKeyMap'] = null;
+        await closeReader(tester, history);
+      }
+    }
   });
 }

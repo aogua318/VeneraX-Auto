@@ -440,6 +440,8 @@ class Settings with ChangeNotifier {
     'inputKeyMap': null,
     // Favorites page view: auto follows comicDisplayMode; list/grid override.
     'favoritesViewMode': 'auto',
+    // Pages skipped by the jump forward/backward input actions (1 - 999).
+    'inputJumpPageCount': 10,
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
     'adaptiveReading': false,
     'adaptivePagedMode': 'galleryLeftToRight',

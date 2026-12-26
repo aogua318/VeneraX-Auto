@@ -754,6 +754,8 @@ class _ReaderState extends State<Reader>
       case InputAction.lastPageOrNextChapter:
       case InputAction.toggleAutoScroll:
       case InputAction.confirm:
+      case InputAction.jumpForwardPages:
+      case InputAction.jumpBackwardPages:
       case InputAction.back:
         return elapsed != null && elapsed < const Duration(milliseconds: 300);
     }
@@ -765,6 +767,10 @@ class _ReaderState extends State<Reader>
         onDown();
       case InputAction.prevPage:
         onUp();
+      case InputAction.jumpForwardPages:
+        _jumpPages(forward: true);
+      case InputAction.jumpBackwardPages:
+        _jumpPages(forward: false);
       case InputAction.nextChapter:
         toNextChapterOrComic();
       case InputAction.prevChapter:
@@ -855,6 +861,26 @@ class _ReaderState extends State<Reader>
     );
     _scaffoldState?.update();
     update();
+  }
+
+  // FORK-HOOK: H-READER-ACTIONS — mapped jump forward/backward by X pages,
+  // clamped to the current chapter.
+  void _jumpPages({required bool forward}) {
+    if (isLoading || isPageAnimating) return;
+    final step = inputJumpPageCountOf(
+      effectiveSetting(inputJumpPageCountSetting),
+    );
+    if (step <= 0 || maxPage <= 1) return;
+    final int target;
+    if (forward) {
+      if (isOnChapterCommentsPage || page >= maxPage) return;
+      target = math.min(maxPage, page + step);
+    } else {
+      final current = isOnChapterCommentsPage ? totalPages : page;
+      target = math.max(1, current - step);
+    }
+    if (target == page) return;
+    toPage(target);
   }
 
   // FORK-HOOK: H-READER-ACTIONS — chapter turn falls back to the adjacent

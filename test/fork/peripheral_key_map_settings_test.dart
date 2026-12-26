@@ -14,7 +14,9 @@ void main() {
   late Directory temporary;
 
   setUpAll(() async {
-    temporary = Directory.systemTemp.createTempSync('fork-peripheral-key-page-');
+    temporary = Directory.systemTemp.createTempSync(
+      'fork-peripheral-key-page-',
+    );
     App.dataPath = temporary.path;
     await AppTranslation.init();
   });
@@ -64,10 +66,7 @@ void main() {
     await tester.pumpAndSettle();
     await settleSave(tester);
     final pSpec = inputKeySpec(LogicalKeyboardKey.keyP);
-    expect(
-      InputKeyStore.currentBindings()[pSpec],
-      InputAction.nextChapter,
-    );
+    expect(InputKeyStore.currentBindings()[pSpec], InputAction.nextChapter);
     expect(find.text(inputKeyLabel(pSpec)), findsOneWidget);
     expect(find.text('Press a key or gamepad button'), findsNothing);
 
@@ -89,6 +88,22 @@ void main() {
     await settleSave(tester);
     expect(appdata.settings['inputKeyMap'], isNull);
     expect(find.text(gamepadA), findsOneWidget);
+
+    // Pages-per-jump setting is editable and clamps to 1-999.
+    final jumpField = find.byKey(const ValueKey('jump-page-count-field'));
+    expect(jumpField, findsOneWidget);
+    await tester.enterText(jumpField, '25');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settleSave(tester);
+    expect(appdata.settings['inputJumpPageCount'], 25);
+    await tester.enterText(jumpField, '0');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settleSave(tester);
+    expect(appdata.settings['inputJumpPageCount'], 1);
+    await tester.enterText(jumpField, '9999');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settleSave(tester);
+    expect(appdata.settings['inputJumpPageCount'], 999);
     expect(tester.takeException(), isNull);
   });
 }

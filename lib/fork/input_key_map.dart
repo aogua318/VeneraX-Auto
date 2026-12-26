@@ -4,9 +4,22 @@ import 'package:venera/foundation/shortcuts.dart';
 
 /// Reader actions a peripheral key (gamepad, DPAD, keyboard or media key) can
 /// trigger.
+const inputJumpPageCountSetting = 'inputJumpPageCount';
+const inputJumpPageCountDefault = 10;
+const inputJumpPageCountMin = 1;
+const inputJumpPageCountMax = 999;
+
+int inputJumpPageCountOf(Object? value) =>
+    (value is num ? value.round() : inputJumpPageCountDefault).clamp(
+      inputJumpPageCountMin,
+      inputJumpPageCountMax,
+    );
+
 enum InputAction {
   nextPage('Next page'),
   prevPage('Previous page'),
+  jumpForwardPages('Jump forward by pages'),
+  jumpBackwardPages('Jump backward by pages'),
   nextChapter('Next chapter'),
   prevChapter('Previous chapter'),
   firstPageOrPrevChapter('First page or previous chapter'),

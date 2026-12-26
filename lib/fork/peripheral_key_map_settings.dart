@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:venera/components/components.dart';
 import 'package:venera/foundation/app.dart';
+import 'package:venera/foundation/appdata.dart';
 import 'package:venera/foundation/shortcuts.dart';
 import 'package:venera/fork/hardware_keys.dart';
 import 'package:venera/fork/input_key_map.dart';
@@ -18,6 +19,44 @@ class PeripheralKeyMapSettings extends StatefulWidget {
 }
 
 class _PeripheralKeyMapSettingsState extends State<PeripheralKeyMapSettings> {
+  final _jumpController = TextEditingController();
+  final _jumpFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _jumpController.text =
+        '${inputJumpPageCountOf(appdata.settings[inputJumpPageCountSetting])}';
+    _jumpFocusNode.addListener(() {
+      if (!_jumpFocusNode.hasFocus) {
+        _commitJumpCount(_jumpController.text);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _jumpFocusNode.dispose();
+    _jumpController.dispose();
+    super.dispose();
+  }
+
+  void _commitJumpCount(String text, {bool save = true}) {
+    final parsed = int.tryParse(text.trim());
+    if (parsed == null) {
+      _jumpController.text =
+          '${inputJumpPageCountOf(appdata.settings[inputJumpPageCountSetting])}';
+      return;
+    }
+    final value = inputJumpPageCountOf(parsed);
+    if (appdata.settings[inputJumpPageCountSetting] != value) {
+      appdata.settings[inputJumpPageCountSetting] = value;
+      if (save) appdata.saveData();
+    }
+    _jumpController.text = '$value';
+    if (mounted) setState(() {});
+  }
+
   Future<void> _capture(InputAction action) async {
     final keySpec = await showDialog<String>(
       context: context,
@@ -74,6 +113,33 @@ class _PeripheralKeyMapSettingsState extends State<PeripheralKeyMapSettings> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
+            ),
+          ),
+          ListTile(
+            title: Text('Pages per jump'.tl),
+            subtitle: Text('$inputJumpPageCountMin-$inputJumpPageCountMax'),
+            trailing: SizedBox(
+              width: 96,
+              child: TextField(
+                key: const ValueKey('jump-page-count-field'),
+                controller: _jumpController,
+                focusNode: _jumpFocusNode,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                textAlign: TextAlign.center,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 8,
+                  ),
+                ),
+                onSubmitted: (text) {
+                  _commitJumpCount(text);
+                  _jumpFocusNode.unfocus();
+                },
+              ),
             ),
           ),
           for (final action in InputAction.values)

@@ -115,6 +115,29 @@ void main() {
     expect(InputKeyStore.currentBindings(), isNotEmpty);
   });
 
+  test('jump page count defaults to 10 and clamps to 1-999', () {
+    expect(inputJumpPageCountOf(null), 10);
+    expect(inputJumpPageCountOf('x'), 10);
+    expect(inputJumpPageCountOf(5), 5);
+    expect(inputJumpPageCountOf(0), 1);
+    expect(inputJumpPageCountOf(5000), 999);
+  });
+
+  test('jump page actions are valid input actions', () {
+    appdata.settings['inputKeyMap'] = {
+      inputKeySpec(LogicalKeyboardKey.keyJ): InputAction.jumpForwardPages.name,
+      inputKeySpec(LogicalKeyboardKey.keyK): InputAction.jumpBackwardPages.name,
+    };
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.keyJ),
+      InputAction.jumpForwardPages,
+    );
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.keyK),
+      InputAction.jumpBackwardPages,
+    );
+  });
+
   test('confirm action is a valid input action', () {
     appdata.settings['inputKeyMap'] = {
       inputKeySpec(LogicalKeyboardKey.gameButtonX): InputAction.confirm.name,
