@@ -18,6 +18,7 @@
 - 环境检查（2026-12-26）：按 `BUILD_ENV.md` 逐项核对，工具齐全（Git 2.55、Flutter 3.44.3/Dart 3.12.2、JDK 21 与 JDK 17、Android SDK platform-36/build-tools 36.0.0/platform-tools/NDK 28.0.13004108、Python 3.13.1、Rust 1.95.0 + 5 targets、Gradle 8.13 已缓存、ONNX Runtime 依赖已缓存、Node v24 可选可用、`local.properties` 与 keystore/key.properties 正常且指纹一致）。完整 APK 构建尚未执行。
 - GitHub 同步：本地仓库已关联 `origin = https://github.com/aogua318/VeneraX-Auto.git`，已推送 `master`、`custom` 与基线 tag `upstream-3.0.6`；未推送任何发布 tag，未包含 keystore/key.properties。
 - 文档重写：`README.md` / `README_EN.md` 改为 VeneraX Auto 说明（身份、下载与架构、新增功能清单、使用入口、构建、反馈、GPLv3 与上游声明，保留上游免责声明原文）；`.github/ISSUE_TEMPLATE/config.yml` 与 `bug/enhancement/question` 模板的链接、品牌、占位版本和标签更新为 `aogua318/VeneraX-Auto` / `VeneraX Auto`。
+- fork 仓库引用：`lib/pages/settings/about.dart` 的 `kUpdateRepoOwner/kUpdateRepoName` 改为 `aogua318` / `VeneraX-Auto`，关于页仓库链接、Changelog 发布页链接及诊断页新建 Issue 链接均指向 fork（应用内更新检查仍保持禁用）。
 - 文档：新增 `doc/fork/BUILD_ENV.md`（完整构建工具清单、PowerShell 安装/验证命令、产物与校验方式、常见问题），`AGENTS.md` 环境章节同步引用并补充必需工具总览（Flutter 3.44.3、JDK 17/21、Android SDK platform 36/build-tools 36.0.0/NDK 28.0.13004108/platform-tools、Python 3、Rust 1.95+5 targets、Gradle 8.13）。
 
 ### 功能清单（3.1.0+273）

@@ -5,8 +5,9 @@
 /// repository link all resolve through these. Left pointing upstream, a fork
 /// would compare against upstream releases and offer the upstream build as its
 /// own update.
-const kUpdateRepoOwner = 'Kyosee';
-const kUpdateRepoName = 'VeneraX';
+// FORK-HOOK: H-UPDATE-DISABLE — point repository links at the fork repo.
+const kUpdateRepoOwner = 'aogua318';
+const kUpdateRepoName = 'VeneraX-Auto';
 
 class AboutSettings extends StatefulWidget {
   const AboutSettings({super.key, this.section});
