@@ -36,6 +36,7 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 已实现 |
 | H-COVER-ACTION | `lib/pages/reader/gesture.dart` / `scaffold.dart` / `reader_image.dart` | 当前页图片 provider 解析与设封面复用；修复 `file://` 原始图路径读取 | 已实现 |
 | H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 已实现 |
+| H-GAMEPAD-FOCUS | `lib/fork/gamepad_focus.dart`、`lib/main.dart` MaterialApp `builder`、`lib/pages/reader/reader.dart` 路由归属、`lib/fork/input_key_map.dart` `confirm` 动作 | 应用级常驻焦点、DPAD 移焦点、A/确认键激活、B/返回键返回；上下文区分阅读器 | 已实现 |
 | H-FAVORITES-GRID | `lib/components/comic.dart` `ComicTile`、`comic_grid.dart` `SliverGridComics`、`layout.dart` `SliverGridDelegateWithComics`、`comic_list.dart` `ComicList`、`pages/favorites/*` | 收藏页独立列表/网格视图切换（仅覆盖收藏页显示模式） | 已实现 |
 | H-ANDROID-UTILS | `android/app/src/main/kotlin/.../MainActivity.kt` `resolveDocumentPath` | 替代已变为 internal 的 `file_selector_android.FileUtils.getPathFromUri`，保持主存储 URI 路径解析与缓存复制回退 | 已实现 |
 | H-ANDROID-IDENTITY | `android/app/build.gradle` `defaultConfig.applicationId`；`AndroidManifest.xml` `application.android:label`；`res/values/strings.xml` `app_name` | `io.github.kyosee.venera.auto` / `VeneraX Auto` | 已实现 |
@@ -52,7 +53,7 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | `continuousNextPageMode` | String / `'page'` | 同上 | `page` 整页跳转 / `distance` 固定距离 |
 | `continuousScrollDistance` | int / `50` | 同上 | 10–100，固定距离百分比 |
 | `favoritesViewMode` | String / `auto` | 全局 | `auto` 跟随 `comicDisplayMode`；`list`/`grid` 仅覆盖收藏页视图 |
-| `inputKeyMap` | null（未设置=默认绑定）/ Map<String,String> | 全局（Android） | `fl:<keyId>` → `InputAction`；显式 `{}` 为空不回退默认；恢复默认写回 null |
+| `inputKeyMap` | null（未设置=默认绑定）/ Map<String,String> | 全局（Android） | `fl:<keyId>` → `InputAction`（含 `confirm`）；显式 `{}` 为空不回退默认；恢复默认写回 null |
 
 > 备注：上游既有 `autoScrollSpeed` 不再作为速度来源（键默认值与旧辅助函数保留以兼容旧配置与既有测试）；平滑滚动速度以 `autoScrollMsPerScreen` 为准。
 > 上游既有 `autoPageTurningMode` / `autoPageTurningInterval` / `readerKeepScreenOn` 继续使用，语义有扩展。

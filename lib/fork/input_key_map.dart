@@ -14,6 +14,7 @@ enum InputAction {
   toggleAutoScroll('Toggle auto scroll'),
   increaseScrollSpeed('Speed up auto scroll'),
   decreaseScrollSpeed('Slow down auto scroll'),
+  confirm('Confirm'),
   back('Back');
 
   const InputAction(this.title);

@@ -172,7 +172,12 @@ void main() {
           () => pixels!.toByteData(format: ui.ImageByteFormat.png),
         );
         for (final image in images) {
-          encodedPages[image] = bytes!.buffer.asUint8List();
+          // Original-image loading strips the file:// scheme before opening
+          // the path, so the overridden filesystem indexes plain paths.
+          final path = image.startsWith('file://')
+              ? image.substring(7)
+              : image;
+          encodedPages[path] = bytes!.buffer.asUint8List();
         }
       }
       for (var page = 1; page <= images.length; page++) {

@@ -26,6 +26,8 @@ import 'foundation/follow_updates_worker.dart';
 import 'foundation/download_keepalive.dart';
 import 'foundation/shortcuts.dart';
 import 'foundation/tray.dart';
+// FORK-HOOK: H-GAMEPAD-FOCUS — app-wide gamepad focus/confirm/back host.
+import 'fork/gamepad_focus.dart';
 import 'headless.dart';
 import 'init.dart';
 
@@ -403,6 +405,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 ),
               );
             }
+            // FORK-HOOK: H-GAMEPAD-FOCUS — keep focus reachable for gamepads.
+            widget = GamepadFocusHost(child: widget);
             return _SystemUiProvider(Material(
               color: App.isLinux ? Colors.transparent : null,
               child: widget,

@@ -59,10 +59,21 @@ class _PeripheralKeyMapSettingsState extends State<PeripheralKeyMapSettings> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Text(
-              'Tap an action, then press a key or gamepad button. Tap a key tag to remove it.'
-                  .tl,
-              style: Theme.of(context).textTheme.bodySmall,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Tap an action, then press a key or gamepad button. Tap a key tag to remove it.'
+                      .tl,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'In app pages (outside the reader): DPAD moves focus, A confirms, B goes back.'
+                      .tl,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
             ),
           ),
           for (final action in InputAction.values)

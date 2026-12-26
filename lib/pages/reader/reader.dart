@@ -31,6 +31,8 @@ import 'package:venera/fork/hardware_keys.dart';
 import 'package:venera/fork/input_key_map.dart';
 // FORK-HOOK: H-READER-ACTIONS — neighboring favorite comic lookup.
 import 'package:venera/fork/favorite_neighbors.dart';
+// FORK-HOOK: H-GAMEPAD-FOCUS — reader route ownership and confirm action.
+import 'package:venera/fork/gamepad_focus.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/chapter_duplicates.dart';
 import 'package:venera/foundation/comic_cover_store.dart';
@@ -428,6 +430,13 @@ class _ReaderState extends State<Reader>
       }
     });
     ImageTranslationService.instance.addListener(_onPageTranslated);
+    // FORK-HOOK: H-GAMEPAD-FOCUS — yield native gamepad keys while covered.
+    ReaderInputScope.register(
+      this,
+      () =>
+          mounted &&
+          ReaderInputScope.routeIsActive(_readingRoute, _readerRouteVisible),
+    );
     SessionGuard.snapshots?.readers.add(_readerSnapshot);
     super.initState();
   }
@@ -491,7 +500,7 @@ class _ReaderState extends State<Reader>
       }
       _readingRoute = route;
       App.rootRouteObserver.subscribe(this, route);
-      _readerRouteVisible = route.isCurrent;
+      _setReaderRouteVisible(route.isCurrent);
       _syncReadingTimer();
       _syncAutoTurn();
     }
@@ -532,6 +541,8 @@ class _ReaderState extends State<Reader>
     _stopReadingTimer();
     _notifyReadingStatisticsChanged();
     App.rootRouteObserver.unsubscribe(this);
+    // FORK-HOOK: H-GAMEPAD-FOCUS — release reader key ownership.
+    ReaderInputScope.remove(this);
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_flushReadingProgress());
     _disposeAutoPageTurning();
@@ -569,30 +580,34 @@ class _ReaderState extends State<Reader>
     _syncAutoTurn();
   }
 
+  void _setReaderRouteVisible(bool visible) {
+    _readerRouteVisible = visible;
+  }
+
   @override
   void didPush() {
-    _readerRouteVisible = true;
+    _setReaderRouteVisible(true);
     _syncReadingTimer();
     _syncAutoTurn();
   }
 
   @override
   void didPopNext() {
-    _readerRouteVisible = true;
+    _setReaderRouteVisible(true);
     _syncReadingTimer();
     _syncAutoTurn();
   }
 
   @override
   void didPushNext() {
-    _readerRouteVisible = false;
+    _setReaderRouteVisible(false);
     _stopReadingTimer();
     _syncAutoTurn();
   }
 
   @override
   void didPop() {
-    _readerRouteVisible = false;
+    _setReaderRouteVisible(false);
     _stopReadingTimer();
     _syncAutoTurn();
   }
@@ -686,7 +701,12 @@ class _ReaderState extends State<Reader>
   }
 
   void _onHardwareKeyEvent(HardwareKeyEvent event) {
-    if (!mounted) return;
+    // Readers covered by a dialog/sidebar route yield native gamepad keys to
+    // the app-wide focus handler; capture dialogs suspend handling separately.
+    if (!mounted ||
+        !ReaderInputScope.routeIsActive(_readingRoute, _readerRouteVisible)) {
+      return;
+    }
     onKeyEvent(event.toKeyEvent());
   }
 
@@ -733,6 +753,7 @@ class _ReaderState extends State<Reader>
       case InputAction.firstPageOrPrevChapter:
       case InputAction.lastPageOrNextChapter:
       case InputAction.toggleAutoScroll:
+      case InputAction.confirm:
       case InputAction.back:
         return elapsed != null && elapsed < const Duration(milliseconds: 300);
     }
@@ -760,6 +781,8 @@ class _ReaderState extends State<Reader>
         increaseScrollSpeed();
       case InputAction.decreaseScrollSpeed:
         decreaseScrollSpeed();
+      case InputAction.confirm:
+        GamepadFocus.confirm();
       case InputAction.back:
         if (mounted) Navigator.of(context).maybePop();
     }

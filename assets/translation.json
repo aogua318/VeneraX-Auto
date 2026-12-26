@@ -2385,7 +2385,8 @@
     "No chapters available": "没有可用章节",
     "Set current page as cover": "当前页设为封面",
     "Switch to grid view": "切换到网格视图",
-    "Switch to list view": "切换到列表视图"
+    "Switch to list view": "切换到列表视图",
+    "In app pages (outside the reader): DPAD moves focus, A confirms, B goes back.": "在应用页面（非阅读器）：方向键移动焦点，A 确认，B 返回。"
   },
   "zh_TW": {
     "Portable mode": "可攜模式",
@@ -4773,6 +4774,7 @@
     "No chapters available": "沒有可用章節",
     "Set current page as cover": "目前頁面設為封面",
     "Switch to grid view": "切換到網格檢視",
-    "Switch to list view": "切換到清單檢視"
+    "Switch to list view": "切換到清單檢視",
+    "In app pages (outside the reader): DPAD moves focus, A confirms, B goes back.": "在應用頁面（非閱讀器）：方向鍵移動焦點，A 確認，B 返回。"
   }
 }

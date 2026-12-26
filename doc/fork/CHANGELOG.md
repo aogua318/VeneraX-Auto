@@ -28,6 +28,7 @@
 - [x] 章末自动切本（收藏夹相邻本；无上/下一章时）
 - [x] 当前页设置成封面（阅读器更多菜单新增）
 - [x] 收藏页独立列表/网格视图切换（兼容现有排序/筛选/搜索；设置键 `favoritesViewMode`）
+- [x] 应用内常驻焦点与手柄确认键（非阅读器 DPAD 移焦点、A 确认、B 返回；阅读器保持原默认；映射新增 `confirm` 动作）
 - 构建修复：`MainActivity` 不再依赖 `file_selector_android` 内部 `FileUtils`（改为本地 `resolveDocumentPath`，主存储路径解析行为与缓存复制回退保持一致）
 - [ ] fork 身份配置（`3.1.0+273`、`io.github.kyosee.venera.auto`、`VeneraX Auto`、新 keystore、禁用更新检查、图标 alias 修复）
 

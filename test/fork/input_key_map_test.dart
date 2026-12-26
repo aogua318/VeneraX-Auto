@@ -81,11 +81,15 @@ void main() {
   test('bind, unbind, clear and restore defaults persist', () async {
     final keySpec = inputKeySpec(LogicalKeyboardKey.gameButtonX);
     await InputKeyStore.bind(keySpec, InputAction.increaseScrollSpeed);
-    expect(InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonX),
-        InputAction.increaseScrollSpeed);
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonX),
+      InputAction.increaseScrollSpeed,
+    );
     // Defaults stay available alongside the new binding.
-    expect(InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonA),
-        InputAction.nextPage);
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonA),
+      InputAction.nextPage,
+    );
 
     // The same key now only belongs to the latest action.
     await InputKeyStore.bind(keySpec, InputAction.prevPage);
@@ -94,8 +98,10 @@ void main() {
 
     await InputKeyStore.unbind(keySpec);
     expect(InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonX), isNull);
-    expect(InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonA),
-        InputAction.nextPage);
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonA),
+      InputAction.nextPage,
+    );
 
     // Removing every binding keeps the explicit empty map.
     for (final key in InputKeyStore.currentBindings().keys.toList()) {
@@ -107,6 +113,16 @@ void main() {
     await InputKeyStore.resetDefaults();
     expect(appdata.settings['inputKeyMap'], isNull);
     expect(InputKeyStore.currentBindings(), isNotEmpty);
+  });
+
+  test('confirm action is a valid input action', () {
+    appdata.settings['inputKeyMap'] = {
+      inputKeySpec(LogicalKeyboardKey.gameButtonX): InputAction.confirm.name,
+    };
+    expect(
+      InputKeyStore.actionFor(LogicalKeyboardKey.gameButtonX),
+      InputAction.confirm,
+    );
   });
 
   test('only actions bound to a key match', () {
