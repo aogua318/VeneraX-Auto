@@ -40,6 +40,8 @@ import java.util.concurrent.atomic.AtomicInteger
 class MainActivity : FlutterFragmentActivity() {
     private val rotationTransition = FlutterRotationTransition(this, { flutterEngine?.renderer })
     private val comicFiles = mutableMapOf<String, ParcelFileDescriptor>()
+    // FORK-HOOK: H-ANDROID-KEYS — gamepad/DPAD/media key forwarding.
+    private val hardwareKeys = HardwareKeys()
 
     override fun onDestroy() {
         comicFiles.values.forEach { runCatching { it.close() } }
@@ -153,6 +155,11 @@ class MainActivity : FlutterFragmentActivity() {
         FollowUpdatesScheduler.registerUi(this, flutterEngine)
         GeneratedPluginRegistrant.registerWith(flutterEngine)
         ReadingWidgets.register(this, flutterEngine.dartExecutor.binaryMessenger)
+        // FORK-HOOK: H-ANDROID-KEYS — shared peripheral key stream.
+        EventChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "venera/keys"
+        ).setStreamHandler(hardwareKeys)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "venera/method_channel"
@@ -538,6 +545,13 @@ class MainActivity : FlutterFragmentActivity() {
             if (name != alias) setState(name, false)
         }
         return true
+    }
+
+    // FORK-HOOK: H-ANDROID-KEYS — consume and forward gamepad/DPAD/media keys
+    // before Android focus navigation; keyboard/Back/Menu fall through.
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (hardwareKeys.handleKeyEvent(event)) return true
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {

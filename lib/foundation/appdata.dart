@@ -436,6 +436,8 @@ class Settings with ChangeNotifier {
     'autoScrollResumeAfterTouch': false,
     'continuousNextPageMode': 'page', // page, distance
     'continuousScrollDistance': 50, // 10 - 100 percent of viewport
+    // null = built-in default bindings; a map (even {}) replaces them.
+    'inputKeyMap': null,
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
     'adaptiveReading': false,
     'adaptivePagedMode': 'galleryLeftToRight',

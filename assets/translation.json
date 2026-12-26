@@ -2364,7 +2364,19 @@
     "Scan the config QR code shown on another device": "扫描另一台设备上的配置二维码",
     "Connecting…": "正在连接…",
     "Upload to the cloud?": "上传到云端？",
-    "This device's data will be uploaded as the latest backup. Other devices get it the next time they sync.": "本机数据会作为最新备份上传。其他设备下次同步时会拿到这份数据。"
+    "This device's data will be uploaded as the latest backup. Other devices get it the next time they sync.": "本机数据会作为最新备份上传。其他设备下次同步时会拿到这份数据。",
+    "Peripheral key mapping": "外设按键映射",
+    "Map gamepad, DPAD, keyboard and media keys to reader actions": "将手柄、方向键、键盘和媒体键映射为阅读器操作",
+    "Restore defaults": "恢复默认",
+    "Tap an action, then press a key or gamepad button. Tap a key tag to remove it.": "点击动作后按下键盘按键或手柄按钮；点击按键标签可删除。",
+    "Press a key or gamepad button": "请按下键盘按键或手柄按钮",
+    "Next chapter": "下一章",
+    "Previous chapter": "上一章",
+    "First page or previous chapter": "首页 / 上一章",
+    "Last page or next chapter": "尾页 / 下一章",
+    "Toggle auto scroll": "开关自动滚动",
+    "Speed up auto scroll": "加快自动滚动",
+    "Slow down auto scroll": "减慢自动滚动"
   },
   "zh_TW": {
     "Portable mode": "可攜模式",
@@ -4731,6 +4743,18 @@
     "Scan the config QR code shown on another device": "掃描另一台裝置上的設定 QR 碼",
     "Connecting…": "正在連線…",
     "Upload to the cloud?": "上傳到雲端？",
-    "This device's data will be uploaded as the latest backup. Other devices get it the next time they sync.": "本機資料會作為最新備份上傳。其他裝置下次同步時會拿到這份資料。"
+    "This device's data will be uploaded as the latest backup. Other devices get it the next time they sync.": "本機資料會作為最新備份上傳。其他裝置下次同步時會拿到這份資料。",
+    "Peripheral key mapping": "外設按鍵映射",
+    "Map gamepad, DPAD, keyboard and media keys to reader actions": "將手把、方向鍵、鍵盤和媒體鍵映射為閱讀器操作",
+    "Restore defaults": "恢復預設",
+    "Tap an action, then press a key or gamepad button. Tap a key tag to remove it.": "點擊動作後按下鍵盤按鍵或手把按鈕；點擊按鍵標籤可刪除。",
+    "Press a key or gamepad button": "請按下鍵盤按鍵或手把按鈕",
+    "Next chapter": "下一章",
+    "Previous chapter": "上一章",
+    "First page or previous chapter": "首頁 / 上一章",
+    "Last page or next chapter": "尾頁 / 下一章",
+    "Toggle auto scroll": "開關自動滾動",
+    "Speed up auto scroll": "加快自動滾動",
+    "Slow down auto scroll": "減慢自動滾動"
   }
 }

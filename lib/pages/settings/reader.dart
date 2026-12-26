@@ -1037,6 +1037,17 @@ class _ReaderSettingsState extends State<ReaderSettings> {
                       : null,
                   useDeviceSettings: useDeviceSpecificSettings,
                 ),
+              if (App.isAndroid)
+                ListTile(
+                  title: Text('Peripheral key mapping'.tl),
+                  subtitle: Text(
+                    'Map gamepad, DPAD, keyboard and media keys to reader actions'
+                        .tl,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () =>
+                      context.to(() => const PeripheralKeyMapSettings()),
+                ),
               if (_effectiveSetting('enableTapToTurnPages') == true)
                 _SwitchSetting(
                   title: 'Custom tap-to-turn zones'.tl,

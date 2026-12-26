@@ -26,6 +26,9 @@ import 'package:venera/foundation/auto_page_turning.dart';
 import 'package:venera/fork/auto_scroll.dart';
 // FORK-HOOK: H-CONT-TURN — continuous next-page behavior helpers.
 import 'package:venera/fork/next_page_behavior.dart';
+// FORK-HOOK: H-READER-KEY — peripheral key mapping and Android key stream.
+import 'package:venera/fork/hardware_keys.dart';
+import 'package:venera/fork/input_key_map.dart';
 import 'package:venera/foundation/cache_manager.dart';
 import 'package:venera/foundation/chapter_duplicates.dart';
 import 'package:venera/foundation/comic_cover_store.dart';
@@ -310,6 +313,11 @@ class _ReaderState extends State<Reader>
 
   var focusNode = FocusNode();
 
+  // FORK-HOOK: H-READER-INIT — Android gamepad/DPAD/media key stream.
+  HardwareKeySubscription? _hardwareKeySub;
+
+  final _lastInputActionAt = <InputAction, DateTime>{};
+
   /// Lives here rather than in the gallery so the refresh interval keeps
   /// counting across chapters, which remount the gallery.
   final _einkRefresher = EinkRefresher();
@@ -398,6 +406,10 @@ class _ReaderState extends State<Reader>
       'enableTurnPageByVolumeKey',
     )) {
       handleVolumeEvent();
+    }
+    // FORK-HOOK: H-READER-INIT — listen for native-forwarded peripheral keys.
+    if (App.isAndroid) {
+      _hardwareKeySub = HardwareKeyService.listen(_onHardwareKeyEvent);
     }
     setImageCacheSize();
     Future.delayed(const Duration(milliseconds: 200), () {
@@ -518,6 +530,9 @@ class _ReaderState extends State<Reader>
     unawaited(_flushReadingProgress());
     _disposeAutoPageTurning();
     _einkRefresher.dispose();
+    // FORK-HOOK: H-READER-INIT — release the peripheral key subscription.
+    _hardwareKeySub?.cancel();
+    _hardwareKeySub = null;
     focusNode.dispose();
     ImageTranslationService.instance.removeListener(_onPageTranslated);
     ImageTranslationService.instance.clearQueue();
@@ -643,6 +658,10 @@ class _ReaderState extends State<Reader>
   }
 
   void onKeyEvent(KeyEvent event) {
+    // FORK-HOOK: H-READER-KEY — inputKeyMap runs before shortcuts/arrows;
+    // the key capture dialog suspends all reader key handling.
+    if (InputKeyCapture.active) return;
+    if (_handleMappedKeyEvent(event)) return;
     if (event is! KeyUpEvent) {
       final action = AppShortcuts.match(event, const {
         ShortcutScope.app,
@@ -658,6 +677,86 @@ class _ReaderState extends State<Reader>
       }
     }
     _imageViewController?.handleKeyEvent(event);
+  }
+
+  void _onHardwareKeyEvent(HardwareKeyEvent event) {
+    if (!mounted) return;
+    onKeyEvent(event.toKeyEvent());
+  }
+
+  bool _handleMappedKeyEvent(KeyEvent event) {
+    final isRepeat = event is KeyRepeatEvent;
+    if (event is! KeyDownEvent && !isRepeat) return false;
+    final action = InputKeyStore.actionFor(event.logicalKey);
+    if (action == null) return false;
+    final spec = inputKeySpec(event.logicalKey);
+    if (InputKeyCapture.consumeSuppressedRepeat(spec, isRepeat: isRepeat)) {
+      return true;
+    }
+    final last = _lastInputActionAt[action];
+    if (_shouldThrottleInputAction(action, isRepeat, last)) {
+      return true;
+    }
+    _lastInputActionAt[action] = DateTime.now();
+    _handleInputAction(action);
+    return true;
+  }
+
+  bool _shouldThrottleInputAction(
+    InputAction action,
+    bool isRepeat,
+    DateTime? last,
+  ) {
+    final elapsed = last == null
+        ? null
+        : DateTime.now().difference(last);
+    switch (action) {
+      case InputAction.nextPage:
+      case InputAction.prevPage:
+        if (!isRepeat) return false;
+        final gap = enablePageAnimation(cid, type)
+            ? const Duration(milliseconds: 200)
+            : const Duration(milliseconds: 50);
+        return elapsed != null && elapsed < gap;
+      case InputAction.increaseScrollSpeed:
+      case InputAction.decreaseScrollSpeed:
+        if (!isRepeat) return false;
+        return elapsed != null && elapsed < const Duration(milliseconds: 100);
+      case InputAction.nextChapter:
+      case InputAction.prevChapter:
+      case InputAction.firstPageOrPrevChapter:
+      case InputAction.lastPageOrNextChapter:
+      case InputAction.toggleAutoScroll:
+      case InputAction.back:
+        return elapsed != null && elapsed < const Duration(milliseconds: 300);
+    }
+  }
+
+  void _handleInputAction(InputAction action) {
+    switch (action) {
+      case InputAction.nextPage:
+        onDown();
+      case InputAction.prevPage:
+        onUp();
+      case InputAction.nextChapter:
+        toNextChapter();
+      case InputAction.prevChapter:
+        toPrevChapter();
+      case InputAction.firstPageOrPrevChapter:
+        toFirstPageOrPrevChapter();
+      case InputAction.lastPageOrNextChapter:
+        toLastPageOrNextChapter();
+      case InputAction.toggleAutoScroll:
+        toggleAutoScroll();
+        _scaffoldState?.update();
+        update();
+      case InputAction.increaseScrollSpeed:
+        increaseScrollSpeed();
+      case InputAction.decreaseScrollSpeed:
+        decreaseScrollSpeed();
+      case InputAction.back:
+        if (mounted) Navigator.of(context).maybePop();
+    }
   }
 
   _ReaderScaffoldState? _scaffoldState;
@@ -1550,6 +1649,35 @@ abstract mixin class _AutoPageTurner {
   void toggleAutoPageTurning() {
     autoPageTurning = !autoPageTurning;
     _syncAutoTurn(restartCountdown: true);
+  }
+
+  // FORK-HOOK: H-READER-ACTIONS — mapped toggle turns on smooth scrolling in
+  // continuous modes (switching page mode to scroll first) and falls back to
+  // timed page turning in gallery modes.
+  void toggleAutoScroll() {
+    if (!mode.isContinuous) {
+      toggleAutoPageTurning();
+      return;
+    }
+    if (autoPageTurning && _autoTurnScrolls) {
+      toggleAutoPageTurning();
+      return;
+    }
+    if (!_autoTurnScrolls) {
+      appdata.settings.setEffectiveReaderSetting(
+        cid,
+        type.sourceKey,
+        'autoPageTurningMode',
+        autoTurnModeScroll,
+      );
+      appdata.saveData();
+    }
+    if (!autoPageTurning) {
+      toggleAutoPageTurning();
+    } else {
+      _syncAutoTurn(restartCountdown: true);
+      update();
+    }
   }
 
   void stopAutoPageTurning({String? message}) {
