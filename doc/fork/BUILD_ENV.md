@@ -16,14 +16,14 @@
 | Python | 3.x（本机验证 3.13.1） | `native/ocr/build.py` 编译 OCR 库 | Windows 上 Gradle 调用 `python`，需在 PATH 中 |
 | Rust | **1.95**（`rust-toolchain.toml` 固定） | OCR（`rustc` 直接调用）与 rhttp（CargoKit/cargo） | **必须安装对应 targets，见下** |
 | Gradle | 8.13（wrapper 分发） | Android Gradle 构建 | `android/gradle/wrapper/gradle-wrapper.properties`；首次构建自动下载到 `GRADLE_USER_HOME` |
-| Node.js | 22（可选） | 仅 `.github/scripts` 发布/更新脚本或部分 CI 工具 | 本地构建 APK 不需要 |
+| Node.js | 20+（可选） | 仅 `.github/scripts` 发布/更新脚本或部分 CI 工具 | 本地构建 APK 不需要；本机已验证 v24 |
 
 ### Rust targets（`rust-toolchain.toml` 要求）
 
 - Android 构建必需：`aarch64-linux-android`、`armv7-linux-androideabi`、`x86_64-linux-android`
 - macOS（CI/Apple 用，Windows 上安装只为完全匹配配置）：`aarch64-apple-darwin`、`x86_64-apple-darwin`
 
-> 本机近期检查结果：已装 `stable-x86_64-pc-windows-msvc` 与 `1.85.1-x86_64-pc-windows-msvc`，**尚未安装 Rust 1.95**。在项目目录内调用 `rustc`/`cargo` 时，`rust-toolchain.toml` 会触发 rustup 下载，因此请先按下方命令显式安装。
+> 本机最近检查（2026-12-26）：已安装 `1.95-x86_64-pc-windows-msvc`（`rustc 1.95.0`），且 `aarch64-apple-darwin`、`x86_64-apple-darwin`、`aarch64-linux-android`、`armv7-linux-androideabi`、`x86_64-linux-android` 均已安装（本机 `RUSTUP_HOME=E:\huancun\rustup`）。在项目目录内调用 `rustc`/`cargo` 时，`rust-toolchain.toml` 会切换到 1.95；其他设备请先按下方命令显式安装。
 
 ## 环境安装（PowerShell / pwsh）
 

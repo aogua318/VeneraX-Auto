@@ -39,7 +39,7 @@
   - Gradle 8.13（wrapper 首次构建自动下载，需要网络）；Node.js 22 仅 CI/脚本可选，本地 APK 构建不需要。
 - 基线状态（3.0.6 原样）：`flutter pub get` 成功；`flutter analyze` 为 0 error / 0 warning / 216 条既有 info（多来自本地 `packages/` 与上游代码）。新代码不允许引入 error/warning，尽量不新增 info。
 - 国内镜像环境（`PUB_HOSTED_URL=https://pub.flutter-io.cn` 等）偶尔会导致首次 `flutter pub get` 下载失败，重试即可。
-- **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及上述 5 个 targets，本机尚未安装（仅有 stable / 1.85.1）；因此完整 APK 构建（会运行 OCR 的 `rustc` 预构建任务）会触发 rustup 下载，需待用户按 `doc/fork/BUILD_ENV.md` 安装后再构建。纯 Dart 静态分析与测试不受影响。
+- **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及上述 5 个 targets；本机已安装 `1.95-x86_64-pc-windows-msvc` 且 5 个 targets 齐全（本机 `RUSTUP_HOME=E:\huancun\rustup`）。在其他设备缺失时先按 `doc/fork/BUILD_ENV.md` 安装，再执行完整 APK 构建。
 - 迁移或移动目录后需清理 `.dart_tool/`、`build/`、`android/.gradle/`、`android/app/.cxx/` 后重新 `flutter pub get`。
 - 常用命令：
   ```bash
