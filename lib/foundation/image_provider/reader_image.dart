@@ -140,7 +140,9 @@ class ReaderImageProvider
   }) async {
     Uint8List? imageBytes;
     if (imageKey.startsWith('file://')) {
-      var file = File(imageKey);
+      // FORK-HOOK: H-COVER-ACTION — local page keys carry the file:// scheme;
+      // strip it so original-image loading (set as cover, save, copy) works.
+      var file = File(imageKey.substring(7));
       if (await file.exists()) {
         imageBytes = await readLocalPage(file);
       } else {

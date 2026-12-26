@@ -2382,7 +2382,8 @@
     "Already the first comic in favorites": "已是收藏夹中的第一本",
     "Loading @title…": "正在加载 @title…",
     "Failed to load comic": "加载漫画失败",
-    "No chapters available": "没有可用章节"
+    "No chapters available": "没有可用章节",
+    "Set current page as cover": "当前页设为封面"
   },
   "zh_TW": {
     "Portable mode": "可攜模式",
@@ -4767,6 +4768,7 @@
     "Already the first comic in favorites": "已是收藏夾中的第一本",
     "Loading @title…": "正在載入 @title…",
     "Failed to load comic": "載入漫畫失敗",
-    "No chapters available": "沒有可用章節"
+    "No chapters available": "沒有可用章節",
+    "Set current page as cover": "目前頁面設為封面"
   }
 }

@@ -1012,6 +1012,13 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
   /// short: chapter download, desktop fullscreen and share.
   List<MenuEntry> buildMoreMenuEntries() {
     return [
+      // FORK-HOOK: H-SCAFFOLD-MORE — set the current page's original image as
+      // the comic's custom cover.
+      MenuEntry(
+        icon: Icons.photo_album_outlined,
+        text: 'Set current page as cover'.tl,
+        onClick: setCurrentPageAsCover,
+      ),
       if (!context.reader.showOriginalPages && _visiblePageHasTranslation())
         MenuEntry(
           icon: Icons.article_outlined,
@@ -1041,6 +1048,42 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
         ),
       MenuEntry(icon: Icons.share, text: "Share".tl, onClick: share),
     ];
+  }
+
+  /// First image of the page being read, including the seamless continuous
+  /// window where reader.chapter/images follow the settled reading position.
+  // FORK-HOOK: H-COVER-ACTION — resolve the current page's cover provider.
+  ReaderImageProvider? _currentPageCoverProvider() {
+    final reader = context.reader;
+    final images = reader.images;
+    if (reader.isLoading || images == null || images.isEmpty) return null;
+    final (start, end) = reader.pageImageRange;
+    if (start < 0 || start >= end || start >= images.length) return null;
+    return _createImageProviderFromKey(
+      images[start],
+      context,
+      start + 1,
+      chapter: reader.chapter,
+    );
+  }
+
+  Future<void> setCurrentPageAsCover() async {
+    final reader = context.reader;
+    try {
+      final provider = _currentPageCoverProvider();
+      if (provider == null) {
+        if (mounted) {
+          context.showMessage(message: 'Failed to set the cover'.tl);
+        }
+        return;
+      }
+      final bytes = await provider.loadOriginal();
+      await ComicCoverStore.setBytes(reader.type.sourceKey, reader.cid, bytes);
+      if (mounted) context.showMessage(message: 'Cover updated'.tl);
+    } catch (e, s) {
+      Log.error('Comic cover', e, s);
+      if (mounted) context.showMessage(message: 'Failed to set the cover'.tl);
+    }
   }
 
   Widget buildBottom() {

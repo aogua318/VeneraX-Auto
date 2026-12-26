@@ -29,12 +29,12 @@ ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻�
 | H-CONT-EDGE | `lib/pages/reader/continuous_mode.dart` 边缘翻章/悬浮按钮 | 接入切本回退 | 计划 |
 | H-SCAFFOLD-BOTTOM | `lib/pages/reader/scaffold.dart` 底部首/尾页按钮 | 改为 `toFirstPageOrPrevChapter` / `toLastPageOrNextChapter` | 已实现 |
 | H-SCAFFOLD-FLOAT | `lib/pages/reader/scaffold.dart` 悬浮章节箭头 | 切章/切本统一入口 | 已实现 |
-| H-SCAFFOLD-MORE | `lib/pages/reader/scaffold.dart` `buildMoreMenuEntries` | “当前页设为封面”菜单项 | 计划 |
+| H-SCAFFOLD-MORE | `lib/pages/reader/scaffold.dart` `buildMoreMenuEntries` | “当前页设为封面”菜单项 | 已实现 |
 | H-SCAFFOLD-AUTOBAR | `lib/pages/reader/scaffold.dart` `buildAutoTurnBar` | 滚屏速度显示/调速改为毫秒/屏 | 已实现 |
 | H-SETTINGS-READER | `lib/pages/settings/reader.dart` | 插入 fork 设置区（自动滚动/下一页/外设按键映射） | 已实现 |
 | H-SETTINGS-SEARCH | `lib/pages/settings/settings_search.dart` | 新设置项搜索索引 | 已实现 |
 | H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 已实现 |
-| H-COVER-ACTION | `lib/pages/reader/gesture.dart` / reader 扩展 | 当前页图片 provider 解析与设封面复用 | 计划 |
+| H-COVER-ACTION | `lib/pages/reader/gesture.dart` / `scaffold.dart` / `reader_image.dart` | 当前页图片 provider 解析与设封面复用；修复 `file://` 原始图路径读取 | 已实现 |
 | H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 已实现 |
 | H-ANDROID-IDENTITY | `android/app/build.gradle` `defaultConfig.applicationId`；`AndroidManifest.xml` `application.android:label`；`res/values/strings.xml` `app_name` | `io.github.kyosee.venera.auto` / `VeneraX Auto` | 已实现 |
 | H-ANDROID-ICON | `MainActivity.kt` `applyLauncherIcon` | 改包名后 alias `ComponentName` 改用 manifest namespace 包名 | 已实现 |
