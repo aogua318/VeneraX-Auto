@@ -95,7 +95,7 @@ flutter build apk --release
 
 - 必需签名配置：将 `android/key.properties.example` 复制为 `android/key.properties`，并放入自己的 release keystore（不要提交到 Git）。
 - 产物位于 `build/app/outputs/apk/release/VeneraX-<version>-<abi>.apk`。
-- 本 fork 的 GitHub Actions 沿用上游多平台发布流程，尚未针对 fork 适配（签名连续性校验、全平台资产要求等），目前发布 APK 采用本地构建 + GitHub Releases 手动上传；CI 改造与上游同步说明见 [`doc/fork/UPSTREAM_SYNC.md`](doc/fork/UPSTREAM_SYNC.md)。
+- 本 fork 已清理上游多平台 CI 工作流/脚本及 `altstore-source*.json`（仓库仅保留 Issue 模板），当前不启用 GitHub Actions；APK 采用本地构建 + GitHub Releases 手动上传。如需 CI，请新建 Android-only workflow 并配置签名 Secrets（见 `doc/fork/BUILD_ENV.md` / `doc/fork/UPSTREAM_SYNC.md`）。
 
 ## 反馈与贡献
 

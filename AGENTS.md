@@ -15,6 +15,7 @@
 - 本 fork 应用名：**VeneraX Auto**；Android `applicationId`：`io.github.kyosee.venera.auto`。
 - 当前版本：`3.1.0+273`。与官方 `io.github.kyosee.venera` 共存：**必须同时使用独立包名和独立签名 keystore**。
 - 应用内更新检查已禁用（`lib/fork/fork_config.dart` 中 `ForkConfig.appUpdateCheckEnabled = false`）；不得重新启用上游更新/下载流程，除非改指本 fork 仓库并确认签名策略。
+- 上游多平台 CI 工作流/脚本与 `altstore-source*.json` 已清理，`.github` 仅保留 Issue 模板；Actions 保持禁用，APK 采用本地构建 + GitHub Releases 手动上传（如需 CI 新建 Android-only workflow，不要恢复上游全平台流程）。
 - 参考实现仅作行为参考：`../_archive/VeneraX-Auto-master`（旧版 2.3.4）与官方 APK `../_archive/VeneraX-3.0.6.apk` 均在仓库外，**不要提交进本仓库**。
 - 许可证：GPLv3，保留 `LICENSE`、上游归属与免责声明，不冒充官方发布。
 
@@ -37,7 +38,7 @@
   - Android SDK：`platforms;android-36`、`build-tools;36.0.0`、`platform-tools`（adb）、NDK `28.0.13004108`；
   - Python 3.x（`python` 需在 PATH，用于 `native/ocr/build.py`）；
   - Rust **1.95** + targets：`aarch64-linux-android`、`armv7-linux-androideabi`、`x86_64-linux-android`、`aarch64-apple-darwin`、`x86_64-apple-darwin`（由 `rust-toolchain.toml` 固定；OCR 与 rhttp 编译需要）；
-  - Gradle 8.13（wrapper 首次构建自动下载，需要网络）；Node.js 22 仅 CI/脚本可选，本地 APK 构建不需要。
+  - Gradle 8.13（wrapper 首次构建自动下载，需要网络）；Node.js 20+（可选，未来 CI/辅助脚本；本机已验证 v24），本地 APK 构建不需要。
 - 基线状态（3.0.6 原样）：`flutter pub get` 成功；`flutter analyze` 为 0 error / 0 warning / 216 条既有 info（多来自本地 `packages/` 与上游代码）。新代码不允许引入 error/warning，尽量不新增 info。
 - 国内镜像环境（`PUB_HOSTED_URL=https://pub.flutter-io.cn` 等）偶尔会导致首次 `flutter pub get` 下载失败，重试即可。
 - **不要自动下载新工具链**：用户要求遇到需要下载额外工具（Rust/NDK/模型/大型 SDK 等）时先停下告知并让用户自行下载。当前 `rust-toolchain.toml` 要求 Rust `1.95` 及上述 5 个 targets；本机已安装 `1.95-x86_64-pc-windows-msvc` 且 5 个 targets 齐全（本机 `RUSTUP_HOME=E:\huancun\rustup`）。在其他设备缺失时先按 `doc/fork/BUILD_ENV.md` 安装，再执行完整 APK 构建。

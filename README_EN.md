@@ -95,7 +95,7 @@ flutter build apk --release
 
 - Required signing setup: copy `android/key.properties.example` to `android/key.properties` and provide your own release keystore (never commit it).
 - Outputs are written to `build/app/outputs/apk/release/VeneraX-<version>-<abi>.apk`.
-- The repository's GitHub Actions files come from upstream and have not been adapted for this fork (signature-continuity checks, all-platform asset requirements, etc.). Fork APKs are currently built locally and uploaded manually to GitHub Releases; see [`doc/fork/UPSTREAM_SYNC.md`](doc/fork/UPSTREAM_SYNC.md).
+- Upstream multi-platform CI workflows/scripts and `altstore-source*.json` have been removed from this fork (only Issue templates remain under `.github`). GitHub Actions stays disabled; APKs are built locally and uploaded manually to GitHub Releases. If CI is needed later, add a new Android-only workflow with signing secrets (see `doc/fork/BUILD_ENV.md` / `doc/fork/UPSTREAM_SYNC.md`).
 
 ## Feedback & Contributing
 

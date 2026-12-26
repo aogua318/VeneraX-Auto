@@ -51,5 +51,5 @@
 - **阅读器结构变动**：3.0.6 已将有旧版 monolithic `images.dart` 拆成了 `continuous_mode.dart` / `gallery_mode.dart`，以后还可能再变；`HOOKS.md` 中的符号可能失效，必须按新结构重新定位而不是照搬旧行号。
 - **自动滚动双轨**：上游本身已有 `autoPageTurningMode = scroll` 与 `AutoScrollActivity`，fork 是在其上演进；若上游重构/新增类似功能，先评估能否收编，避免两套滚动状态冲突。
 - **切本目录名**：改 `applicationId` 后要复查 `MainActivity.applyLauncherIcon` 的 alias 组件名（namespace 与 applicationId 可能不同）。
-- **CI/发布**：`main.yml` 含签名连续性校验与全平台资产要求，fork 首次发布需调整；应用内更新检查指向官方仓库，必须保持禁用或改指 fork。
+- **CI/发布**：上游 `main.yml` 等工作流/脚本及 `altstore-source*.json` 已从 fork 移除（`.github` 仅保留 Issue 模板）；不要直接恢复上游工作流，需新建 Android-only workflow 并配置签名 Secrets。应用内更新检查已禁用（`ForkConfig.appUpdateCheckEnabled = false`），仓库链接指向 fork（`about.dart` 中 `aogua318/VeneraX-Auto`）。
 - **文档位置**：`docs/` 与 `CLAUDE.md` 被 `.gitignore` 忽略，fork 文档放 `AGENTS.md` + `doc/fork/`。

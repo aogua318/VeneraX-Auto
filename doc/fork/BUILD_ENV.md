@@ -16,7 +16,7 @@
 | Python | 3.x（本机验证 3.13.1） | `native/ocr/build.py` 编译 OCR 库 | Windows 上 Gradle 调用 `python`，需在 PATH 中 |
 | Rust | **1.95**（`rust-toolchain.toml` 固定） | OCR（`rustc` 直接调用）与 rhttp（CargoKit/cargo） | **必须安装对应 targets，见下** |
 | Gradle | 8.13（wrapper 分发） | Android Gradle 构建 | `android/gradle/wrapper/gradle-wrapper.properties`；首次构建自动下载到 `GRADLE_USER_HOME` |
-| Node.js | 20+（可选） | 仅 `.github/scripts` 发布/更新脚本或部分 CI 工具 | 本地构建 APK 不需要；本机已验证 v24 |
+| Node.js | 20+（可选） | 未来 Android-only CI 或辅助脚本 | 本地构建 APK 不需要；本机已验证 v24 |
 
 ### Rust targets（`rust-toolchain.toml` 要求）
 
@@ -141,4 +141,4 @@ adb install -r build\app\outputs\apk\release\VeneraX-3.1.0-arm64-v8a.apk
 - **移动/重命名项目目录后构建异常**：清理 `.dart_tool/`、`build/`、`android/.gradle/`、`android/app/.cxx/`，重新 `flutter pub get`。
 - **路径含中文/空格**：Flutter AOT 可能报 `app.dill` 读取失败；使用纯 ASCII、无空格路径。
 - **不要自动下载工具链**：缺少 Rust/NDK/SDK 等工具时，停下并让用户自行下载安装。
-- **CI 差异**：GitHub Actions 使用 Java 17、Flutter 3.44.3，并通过 Secrets 注入 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`；上游 `main.yml` 的签名连续性校验与全平台资产要求需按 fork 情况调整（见 `UPSTREAM_SYNC.md`）。
+- **CI**：本 fork 已清理上游 GitHub Actions 工作流/脚本及 `altstore-source*.json`，当前 Actions 保持禁用、发布采用本地构建 + GitHub Releases 手动上传。如以后新增 Android-only CI：使用 Flutter 3.44.3、Java 17，并通过 Secrets 注入 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`；不要直接照搬上游的签名连续性校验与全平台资产要求（详见 `UPSTREAM_SYNC.md`）。

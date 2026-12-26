@@ -19,6 +19,9 @@
 - GitHub 同步：本地仓库已关联 `origin = https://github.com/aogua318/VeneraX-Auto.git`，已推送 `master`、`custom` 与基线 tag `upstream-3.0.6`；未推送任何发布 tag，未包含 keystore/key.properties。
 - 文档重写：`README.md` / `README_EN.md` 改为 VeneraX Auto 说明（身份、下载与架构、新增功能清单、使用入口、构建、反馈、GPLv3 与上游声明，保留上游免责声明原文）；`.github/ISSUE_TEMPLATE/config.yml` 与 `bug/enhancement/question` 模板的链接、品牌、占位版本和标签更新为 `aogua318/VeneraX-Auto` / `VeneraX Auto`。
 - fork 仓库引用：`lib/pages/settings/about.dart` 的 `kUpdateRepoOwner/kUpdateRepoName` 改为 `aogua318` / `VeneraX-Auto`，关于页仓库链接、Changelog 发布页链接及诊断页新建 Issue 链接均指向 fork（应用内更新检查仍保持禁用）。
+- 清理上游残留：删除根目录 `altstore-source.json` / `altstore-source-beta.json`、`.github/actions`、`.github/scripts`、`.github/workflows`（含 main/analyze/issue 自动化/Apple/OCR/增量更新等上游工作流）、`ISSUE_AUTOMATION.md`、`issue-flow-preview.html`、`issue-triage-prompt.md`、`actionlint.yaml`；`.github` 仅保留 `ISSUE_TEMPLATE/*`。同步更新 README / BUILD_ENV / UPSTREAM_SYNC / AGENTS 说明。
+- 关闭 Dependabot：删除 `.github/dependabot.yml`（commit `2be72b7`）并删除远端两个 Dependabot 分支（`dependabot/pub/archive-4.8.0`、`dependabot/pub/flutter_staggered_grid_view-0.9.0`）。
+- 重新构建 APK（17:54，包含 about 仓库链接修复），并通过 ADB 覆盖安装到小米平板（arm64-v8a，lastUpdateTime 17:58:38）。
 - 文档：新增 `doc/fork/BUILD_ENV.md`（完整构建工具清单、PowerShell 安装/验证命令、产物与校验方式、常见问题），`AGENTS.md` 环境章节同步引用并补充必需工具总览（Flutter 3.44.3、JDK 17/21、Android SDK platform 36/build-tools 36.0.0/NDK 28.0.13004108/platform-tools、Python 3、Rust 1.95+5 targets、Gradle 8.13）。
 
 ### 功能清单（3.1.0+273）
