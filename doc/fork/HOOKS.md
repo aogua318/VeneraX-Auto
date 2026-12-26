@@ -1,0 +1,69 @@
+# Fork Hooks 与设置键清单
+
+上游更新后按本文件逐项核对。实施功能时同步把“计划”改为实际状态，并登记新增 Hook / 设置键。
+
+## Hook 标记规范
+
+上游文件中每一处 fork 修改使用：
+
+```dart
+// FORK-HOOK: <ID> — <说明>
+```
+
+ID 唯一、稳定，不改名（上游同步时靠它定位）。尽量把逻辑放在 `lib/fork/`，上游只留调用点。
+
+## 上游 Hook 登记表（初始为计划）
+
+| ID | 位置（上游文件 / 符号） | 用途 | 状态 |
+|---|---|---|---|
+| H-APP-SETTINGS | `lib/foundation/appdata.dart` `Settings._data` | 新增设置项默认值 | 计划 |
+| H-READER-INIT | `lib/pages/reader/reader.dart` `_ReaderState.initState/dispose` | 注册 Android 硬件按键监听、释放 | 计划 |
+| H-READER-KEY | `lib/pages/reader/reader.dart` `onKeyEvent` | 自定义 `inputKeyMap` 优先匹配（含 KeyRepeat） | 计划 |
+| H-READER-ACTIONS | `lib/pages/reader/reader.dart` `_ReaderState` | `handleInputAction`、切章/切本、组合翻章、调速、开关自动滚动 | 计划 |
+| H-READER-VOLUME | `lib/pages/reader/reader.dart` `_VolumeListener` | 音量键接到 `toNextChapterOrComic` / `toPrevChapterOrComic` | 计划 |
+| H-READER-AUTOTURN | `lib/pages/reader/reader.dart` `_AutoPageTurner` | 自动滚动/自动翻页章末与屏幕常亮联动 | 计划 |
+| H-CONT-TURN | `lib/pages/reader/continuous_mode.dart` `turnPage` | 固定距离滚动分支 | 计划 |
+| H-CONT-AUTOSCROLL | `lib/pages/reader/continuous_mode.dart` 自动滚动区 | 毫秒/屏速度、触摸暂停/恢复、章末停止/续滚、无下章切本 | 计划 |
+| H-CONT-KEY | `lib/pages/reader/continuous_mode.dart` `handleKeyEvent` | 方向键复用统一翻页逻辑 | 计划 |
+| H-CONT-EDGE | `lib/pages/reader/continuous_mode.dart` 边缘翻章/悬浮按钮 | 接入切本回退 | 计划 |
+| H-SCAFFOLD-BOTTOM | `lib/pages/reader/scaffold.dart` 底部首/尾页按钮 | 改为 `toFirstPageOrPrevChapter` / `toLastPageOrNextChapter` | 计划 |
+| H-SCAFFOLD-FLOAT | `lib/pages/reader/scaffold.dart` 悬浮章节箭头 | 切章/切本统一入口 | 计划 |
+| H-SCAFFOLD-MORE | `lib/pages/reader/scaffold.dart` `buildMoreMenuEntries` | “当前页设为封面”菜单项 | 计划 |
+| H-SCAFFOLD-AUTOBAR | `lib/pages/reader/scaffold.dart` `buildAutoTurnBar` | 滚屏速度显示/调速改为毫秒/屏 | 计划 |
+| H-SETTINGS-READER | `lib/pages/settings/reader.dart` | 插入 fork 设置区（自动滚动/下一页/外设按键映射） | 计划 |
+| H-SETTINGS-SEARCH | `lib/pages/settings/settings_search.dart` | 新设置项搜索索引 | 计划 |
+| H-GESTURE-NAV | `lib/pages/reader/gesture.dart` 点按边缘翻章 | 接入切本回退 | 计划 |
+| H-COVER-ACTION | `lib/pages/reader/gesture.dart` / reader 扩展 | 当前页图片 provider 解析与设封面复用 | 计划 |
+| H-ANDROID-KEYS | `android/app/src/main/kotlin/.../MainActivity.kt` | `dispatchKeyEvent` 转发 + `venera/keys` 通道；独立 `HardwareKeys.kt` | 计划 |
+| H-ANDROID-IDENTITY | `android/app/build.gradle`、`AndroidManifest.xml` | `applicationId` / 应用名 / 签名配置 | 计划 |
+| H-ANDROID-ICON | `MainActivity.kt` `applyLauncherIcon` | 改包名后 alias `ComponentName` 修复 | 计划 |
+| H-UPDATE-DISABLE | `lib/pages/settings/about.dart`、`lib/foundation/app_update.dart` 等 | 禁用应用内更新检查 | 计划 |
+
+## 新增设置键登记
+
+| 键 | 类型 / 默认值 | 作用域 | 说明 |
+|---|---|---|---|
+| `autoScrollMsPerScreen` | int / `5000` | 全局 + 设备 + 每漫画 | 平滑滚动速度（毫秒/整屏） |
+| `autoScrollOnChapterEnd` | String / `'stop'` | 同上 | `stop` / `nextChapter` |
+| `autoScrollResumeAfterTouch` | bool / `false` | 同上 | 触摸暂停后是否自动恢复 |
+| `continuousNextPageMode` | String / `'page'` | 同上 | `page` 整页跳转 / `distance` 固定距离 |
+| `continuousScrollDistance` | int / `50` | 同上 | 10–100，固定距离百分比 |
+| `inputKeyMap` | Map<String,String> / `{}` | 全局（Android） | `fl:<keyId>` → `InputAction`；未设置用默认绑定，显式 `{}` 为空 |
+
+> 备注：上游既有 `autoScrollSpeed` 在改造后不再作为速度来源；是否保留读取兼容/移除在实施时确定并更新此处。
+> 上游既有 `autoPageTurningMode` / `autoPageTurningInterval` / `readerKeepScreenOn` 继续使用，语义有扩展。
+
+## Android 原生新增/修改点
+
+- 新增文件：`android/app/src/main/kotlin/com/github/kyosee/venera/HardwareKeys.kt`（计划，通道名 `venera/keys`，事件格式 `source:androidKeyCode`）。
+- `MainActivity.kt`：`keySink`/EventChannel 注册、`dispatchKeyEvent` 转发 gamepad/DPAD/媒体键、音量键处理保持与现有 `VolumeListener` 兼容。
+- `AndroidManifest.xml`：应用 label。
+- `android/app/build.gradle`：`applicationId`、签名配置（保持 `key.properties` 必填或按需调整）。
+
+## 上游更新核对清单
+
+1. 确认 `upstream-*` 新基线 tag 与当前 `custom` 分支。
+2. 对照本表逐个确认 Hook 仍在（符号/调用点存在、行为未被上游新实现覆盖）。
+3. 核对设置键在 `Settings._data` 与 `getReaderSetting` 作用域下仍生效。
+4. 检查 `lib/fork/` 对新版上游 API 的编译错误并适配。
+5. 跑 `flutter analyze`、`test/fork`、相关上游测试、构建 APK、共存签名验证。

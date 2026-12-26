@@ -69,3 +69,15 @@ app_chapters_raw.json
 
 # Icon generation scratch dir (scripts, source images, build log)
 .icon_work/
+
+# Fork-local: never commit build outputs, signing material or machine-specific files
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.env.*
+.fvm/
+AGENTS.local.md
+/android/local.properties
+/android/key.properties
