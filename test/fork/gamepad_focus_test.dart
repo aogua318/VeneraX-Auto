@@ -121,6 +121,71 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('directional focus reaches sidebar outside nested navigator', (
+    tester,
+  ) async {
+    final taps = <String>[];
+    final sidebarNode = FocusNode();
+    final contentNode = FocusNode();
+    addTearDown(() {
+      sidebarNode.dispose();
+      contentNode.dispose();
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: App.rootNavigatorKey,
+        builder: (context, child) => GamepadFocusHost(child: child!),
+        home: Scaffold(
+          body: Row(
+            children: [
+              SizedBox(
+                width: 120,
+                child: Center(
+                  child: ElevatedButton(
+                    focusNode: sidebarNode,
+                    onPressed: () => taps.add('sidebar'),
+                    child: const Text('Sidebar'),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Navigator(
+                  onGenerateRoute: (_) => MaterialPageRoute<void>(
+                    builder: (_) => Center(
+                      child: ElevatedButton(
+                        focusNode: contentNode,
+                        autofocus: true,
+                        onPressed: () => taps.add('content'),
+                        child: const Text('Content'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(contentNode.hasPrimaryFocus, isTrue);
+
+    final input = GamepadInput();
+    // Left leaves the nested Navigator route scope and reaches the sidebar.
+    expect(input.handleHardwareKey(event('gamepad:21')), isTrue);
+    await tester.pump();
+    expect(sidebarNode.hasPrimaryFocus, isTrue);
+    // Confirm activates the sidebar button.
+    expect(input.handleHardwareKey(event('gamepad:96')), isTrue);
+    await tester.pump();
+    expect(taps, ['sidebar']);
+    // Right returns to the content button.
+    expect(input.handleHardwareKey(event('gamepad:22')), isTrue);
+    await tester.pump();
+    expect(contentNode.hasPrimaryFocus, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('confirm seeds a persistent focus when a page has none', (
     tester,
   ) async {

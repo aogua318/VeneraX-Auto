@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:venera/foundation/app.dart';
@@ -126,6 +128,120 @@ abstract final class GamepadFocus {
   }
 }
 
+/// Directional traversal that can leave a nested [FocusScopeNode] (for
+/// example a page inside the home shell's nested Navigator) to reach sibling
+/// sidebar buttons on the same screen.
+class GamepadFocusTraversalPolicy extends ReadingOrderTraversalPolicy {
+  GamepadFocusTraversalPolicy();
+
+  @override
+  bool inDirection(FocusNode currentNode, TraversalDirection direction) {
+    final before = FocusManager.instance.primaryFocus;
+    final handled = super.inDirection(currentNode, direction);
+    final after = FocusManager.instance.primaryFocus;
+    if (after != null && after != before) return true;
+    if (_focusAcrossScopes(direction)) return true;
+    return handled;
+  }
+
+  bool _focusAcrossScopes(TraversalDirection direction) {
+    final current =
+        FocusManager.instance.primaryFocus ?? FocusManager.instance.rootScope;
+    final currentRect = _rectOf(current.context);
+    FocusNode? best;
+    var bestScore = double.infinity;
+    for (final node in FocusManager.instance.rootScope.traversalDescendants) {
+      if (node == current || node is FocusScopeNode) continue;
+      if (!node.canRequestFocus || node.skipTraversal) continue;
+      if (node.ancestors.contains(current) ||
+          current.ancestors.contains(node)) {
+        continue;
+      }
+      final context = node.context;
+      if (context == null || _isOffstage(context)) continue;
+      final rect = _rectOf(context);
+      if (rect == null) continue;
+      double primary;
+      double secondary;
+      if (currentRect == null) {
+        // No geometry for the focused node: accept the first visible node.
+        primary = 1;
+        secondary = 0;
+      } else {
+        final from = currentRect.center;
+        final to = rect.center;
+        switch (direction) {
+          case TraversalDirection.up:
+            primary = from.dy - to.dy;
+            secondary = (to.dx - from.dx).abs();
+          case TraversalDirection.down:
+            primary = to.dy - from.dy;
+            secondary = (to.dx - from.dx).abs();
+          case TraversalDirection.left:
+            primary = from.dx - to.dx;
+            secondary = (to.dy - from.dy).abs();
+          case TraversalDirection.right:
+            primary = to.dx - from.dx;
+            secondary = (to.dy - from.dy).abs();
+        }
+        if (primary <= 0.5) continue;
+      }
+      final score = primary + secondary * 2;
+      if (score < bestScore) {
+        bestScore = score;
+        best = node;
+      }
+    }
+    if (best == null) return false;
+    _requestFocusAndReveal(best, direction);
+    return true;
+  }
+
+  static Rect? _rectOf(BuildContext? context) {
+    if (context == null) return null;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+    final origin = box.localToGlobal(Offset.zero);
+    final rect = origin & box.size;
+    if (!rect.isFinite || rect.isEmpty) return null;
+    return rect;
+  }
+
+  static bool _isOffstage(BuildContext context) {
+    var offstage = false;
+    context.visitAncestorElements((element) {
+      final widget = element.widget;
+      if (widget is Offstage && widget.offstage) {
+        offstage = true;
+        return false;
+      }
+      return true;
+    });
+    return offstage;
+  }
+
+  static void _requestFocusAndReveal(
+    FocusNode node,
+    TraversalDirection direction,
+  ) {
+    node.requestFocus();
+    final context = node.context;
+    if (context == null) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        context,
+        duration: Duration.zero,
+        alignmentPolicy: switch (direction) {
+          TraversalDirection.up || TraversalDirection.left =>
+            ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+          TraversalDirection.down || TraversalDirection.right =>
+            ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        },
+      ),
+    );
+  }
+}
+
 /// Translates peripheral/framework key events into app-wide UI focus actions.
 class GamepadInput {
   GamepadInput({DateTime Function()? now}) : _now = now ?? DateTime.now;
@@ -248,6 +364,7 @@ class GamepadFocusHost extends StatefulWidget {
 
 class _GamepadFocusHostState extends State<GamepadFocusHost> {
   final _input = GamepadInput();
+  final _traversalPolicy = GamepadFocusTraversalPolicy();
   HardwareKeySubscription? _hardwareKeys;
 
   @override
@@ -295,10 +412,13 @@ class _GamepadFocusHostState extends State<GamepadFocusHost> {
 
   @override
   Widget build(BuildContext context) {
-    return Listener(
-      behavior: HitTestBehavior.translucent,
-      onPointerDown: _onPointerDown,
-      child: widget.child,
+    return FocusTraversalGroup(
+      policy: _traversalPolicy,
+      child: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: _onPointerDown,
+        child: widget.child,
+      ),
     );
   }
 }
